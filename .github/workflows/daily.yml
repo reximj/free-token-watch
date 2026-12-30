@@ -54,8 +54,13 @@ jobs:
             echo "无数据变更"
           else
             git commit -m "chore: 每日巡检与 AI 检索 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            for i in 1 2 3; do
+              git pull --no-rebase -X ours origin main >/dev/null 2>&1 || true
+              if git push origin HEAD:main; then
+                break
+              fi
+              sleep 5
+            done
           fi
 
       - name: 准备静态站点
