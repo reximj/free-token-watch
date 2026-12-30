@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<style>
+  :root{
+    --bg:#f6f7fb;
+    --card:#ffffff;
+    --ink:#14161c;
+    --ink-2:#4d5464;
+    --ink-3:#7b8496;
+    --line:#e6e9f0;
+    --accent:#3452ff;
+    --accent-soft:#eef1ff;
+    --shadow:0 1px 2px rgba(18,24,40,.04),0 8px 24px rgba(18,24,40,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Inter","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 420px at 12% -8%, #e7ecff 0%, rgba(231,236,255,0) 65%),
+      radial-gradient(700px 380px at 92% 0%, #e6f8f6 0%, rgba(230,248,246,0) 60%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace;font-size:.92em;background:#f0f2f8;padding:1px 5px;border-radius:4px}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:48px 24px 72px}
+
+  header.hero{padding:8px 0 28px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--ink-3)}
+  h1{font-size:clamp(30px,4.2vw,46px);line-height:1.12;letter-spacing:-.02em;margin:14px 0 10px;font-weight:750}
+  .sub{font-size:16px;color:var(--ink-2);max-width:760px;line-height:1.7;margin:0}
+  .stamp{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:20px;font-size:13px;color:var(--ink-3);align-items:center}
+  .dot{width:7px;height:7px;border-radius:50%;background:#19b37a;box-shadow:0 0 0 4px rgba(25,179,122,.14);display:inline-block;margin-right:7px}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin:26px 0 30px}
+  .stat{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:14px;
+    padding:16px 18px;text-align:left;cursor:pointer;box-shadow:var(--shadow);transition:.18s;font:inherit}
+  .stat:hover{transform:translateY(-2px);border-color:#cfd6ff}
+  .stat-num{display:block;font-size:26px;font-weight:750;letter-spacing:-.02em}
+  .stat-label{display:block;font-size:12.5px;color:var(--ink-3);margin-top:3px}
+
+  .toolbar{position:sticky;top:0;z-index:20;background:rgba(246,247,251,.86);
+    backdrop-filter:blur(12px);padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+  .toolbar-inner{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .search{flex:1 1 260px;position:relative}
+  .search input{width:100%;padding:11px 14px 11px 38px;border:1px solid var(--line);border-radius:11px;
+    background:var(--card);font:inherit;font-size:14px;outline:none;transition:.18s;color:var(--ink)}
+  .search input:focus{border-color:#b9c4ff;box-shadow:0 0 0 4px rgba(52,82,255,.09)}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--ink-3)}
+  select{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);
+    font:inherit;font-size:14px;color:var(--ink-2);outline:none;cursor:pointer}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    padding:9px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;transition:.15s}
+  .chip:hover{border-color:#c7d0ff;color:var(--ink)}
+  .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .result-line{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 16px;font-size:13px;color:var(--ink-3)}
+  .result-line b{color:var(--ink);font-size:15px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.18s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(18,24,40,.05),0 16px 36px rgba(18,24,40,.09);border-color:#dfe4f2}
+  .card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .titles h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+  .product{margin:3px 0 0;font-size:12.5px;color:var(--ink-3)}
+  .badge{flex:none;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .t-signin{background:#fff4e0;color:#9a5b00}
+  .t-daily{background:#e8f0ff;color:#1f47c4}
+  .t-oneoff{background:#e6f8ef;color:#0b7a4b}
+  .t-forever{background:#e2f7f6;color:#0a6e6b}
+  .t-promo{background:#ffe9ee;color:#b01a44}
+  .t-trial{background:#f1e9ff;color:#5b2bb5}
+
+  .benefit{margin:14px 0 8px;font-size:18px;line-height:1.45;font-weight:680;letter-spacing:-.01em}
+  .flag{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:600;color:#9a5b00;
+    background:#fff4e0;border-radius:999px;padding:2px 7px;vertical-align:2px}
+  .detail{margin:0 0 14px;font-size:13px;line-height:1.72;color:var(--ink-2)}
+  .meta{margin:auto 0 0;padding:12px 0 0;border-top:1px dashed var(--line);display:grid;gap:7px}
+  .meta div{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:12.5px}
+  .meta dt{color:var(--ink-3)}
+  .meta dd{margin:0;color:var(--ink-2);line-height:1.55}
+  .card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+  .card-bottom a{font-weight:600;white-space:nowrap}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:26px;box-shadow:var(--shadow)}
+  .panel h2{font-size:17px;margin:0 0 8px;letter-spacing:-.01em}
+  .panel-note{margin:0 0 16px;font-size:13px;color:var(--ink-3);line-height:1.7}
+  .panel.review{border-color:#ffe0b0;background:linear-gradient(180deg,#fffaf0,#fff)}
+  .panel.review h2{color:#8a4b00}
+  .count{font-size:12px;background:#ffe9c7;color:#8a4b00;border-radius:999px;padding:2px 8px;vertical-align:2px}
+  .panel ul{margin:0;padding-left:18px;font-size:13.5px;line-height:2;color:var(--ink-2)}
+  details{border-top:1px solid var(--line);padding:12px 0 4px}
+  details summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+  pre{white-space:pre-wrap;word-break:break-word;background:#f7f8fc;border:1px solid var(--line);
+    border-radius:10px;padding:14px;font-size:12.5px;line-height:1.7;color:#3c4354;max-height:360px;overflow:auto}
+
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+  .how-item{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fbfcff}
+  .how-item h3{margin:0 0 8px;font-size:14px}
+  .how-item p{margin:0 0 10px;font-size:12.5px;color:var(--ink-2);line-height:1.7}
+  .how-item pre{margin:0;max-height:none;font-size:12px}
+
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.9}
+  .empty{display:none;padding:48px 0;text-align:center;color:var(--ink-3);font-size:14px}
+  @media (max-width:640px){
+    .wrap{padding:32px 16px 56px}
+    .grid{grid-template-columns:1fr}
+    .toolbar{top:-1px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">Free Token Watch</span>
+    <h1>{{TITLE}}</h1>
+    <p class="sub">{{SUBTITLE}}</p>
+    <div class="stamp">
+      <span><span class="dot"></span>最后更新 {{UPDATED}}</span>
+      <span>收录 <b>{{COUNT}}</b> 条 · 覆盖 <b>{{PLATFORM_COUNT}}</b> 个平台</span>
+      <span>数据源：官方文档 / 官方活动页 / 第三方汇总</span>
+    </div>
+  </header>
+
+  <section class="stats" id="stats">{{STATS}}</section>
+
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="q" type="search" placeholder="搜索平台、产品、权益关键词，如「签到」「豆包」">
+      </div>
+      <select id="platform">{{PLATFORMS}}</select>
+      <div class="chips" id="chips">{{CHIPS}}</div>
+    </div>
+  </div>
+
+  <div class="result-line"><span>当前显示 <b id="shown">{{COUNT}}</b> 条</span><a href="data/deals.md" target="_blank">下载 Markdown 清单 →</a></div>
+
+  <main class="grid" id="grid">{{CARDS}}</main>
+  <div class="empty" id="empty">没有匹配的条目，换个关键词试试。</div>
+
+  {{REVIEW}}
+
+  <section class="panel">
+    <h2>每天怎么更新</h2>
+    <p class="panel-note">这个页面由 GitHub Actions 每天自动更新并发布到 GitHub Pages。数据全部来自仓库里的 <code>data/deals.json</code>，不依赖数据库。</p>
+    <div class="how">
+      <div class="how-item">
+        <h3>① 官方源巡检</h3>
+        <p>每天北京时间 09:00 自动抓取各平台官方页面，与上次快照比对；有变化的源会写进“巡检日志”，对应条目进入复核提醒。</p>
+        <pre>python scripts/check.py</pre>
+      </div>
+      <div class="how-item">
+        <h3>② AI 检索整理</h3>
+        <p>模型通过搜索与抓取官方页面，发现新的免费活动或已有权益变化，新条目会标记「需复核」，不会未经核实就改动旧数据。</p>
+        <pre>python scripts/ai_update.py</pre>
+      </div>
+      <div class="how-item">
+        <h3>③ 重建并发布</h3>
+        <p>重新生成页面并提交数据变更，自动部署到 GitHub Pages。也可在仓库 Actions 页手动点 Run workflow 立即跑一次。</p>
+        <pre>python scripts/build.py</pre>
+      </div>
+    </div>
+  </section>
+
+  {{CHANGELOG}}
+
+  <footer>
+    <p>{{NOTE}}</p>
+    <p>判定口径：<b>永久免费</b>指官方定价为 0；<b>每日刷新</b>指按天给配额、0 点重置；<b>新用户赠送</b>指注册送一次性额度、有到期日；<b>限时活动 / 试用</b>随时可能结束。免费层普遍限流，不适合生产高并发场景。</p>
+  </footer>
+</div>
+
+<script>
+const DATA = {{JSON}};
+const TYPE_ORDER = ["signin","daily","oneoff","forever","promo","trial"];
+const state = { type: "all", platform: "all", q: "" };
+const grid = document.getElementById("grid");
+const cards = [...grid.querySelectorAll(".card")];
+const shown = document.getElementById("shown");
+const empty = document.getElementById("empty");
+
+function apply(){
+  let n = 0;
+  for (const card of cards){
+    const okType = state.type === "all" || card.dataset.type === state.type;
+    const okPlat = state.platform === "all" || card.dataset.platform === state.platform;
+    const okQ = !state.q || card.dataset.search.includes(state.q);
+    const show = okType && okPlat && okQ;
+    card.style.display = show ? "" : "none";
+    if (show) n++;
+  }
+  shown.textContent = n;
+  empty.style.display = n ? "none" : "block";
+}
+
+document.getElementById("q").addEventListener("input", e => {
+  state.q = e.target.value.trim().toLowerCase();
+  apply();
+});
+document.getElementById("platform").addEventListener("change", e => {
+  state.platform = e.target.value;
+  apply();
+});
+document.getElementById("chips").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  state.type = btn.dataset.filter;
+  apply();
+});
+document.getElementById("stats").addEventListener("click", e => {
+  const btn = e.target.closest(".stat");
+  if (!btn) return;
+  const t = btn.dataset.jump;
+  const chip = document.querySelector('.chip[data-filter="' + t + '"]');
+  if (chip) chip.click();
+  document.querySelector(".toolbar").scrollIntoView({behavior:"smooth", block:"start"});
+});
+apply();
+</script>
+</body>
+</html>
