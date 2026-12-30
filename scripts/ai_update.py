@@ -211,10 +211,10 @@ TOOLS_SCHEMA = [
         "type": "function",
         "function": {
             "name": "web_search",
-            "description": "用搜索引擎搜索中文互联网，返回标题、URL、摘要。适合发现新的免费额度活动。",
+            "description": "用搜索引擎搜索中文/英文互联网，返回标题、URL、摘要。适合发现新的免费额度活动。",
             "parameters": {
                 "type": "object",
-                "properties": {"query": {"type": "string", "description": "搜索关键词"}},
+                "properties": {"query": {"type": "string", "description": "搜索关键词，中文或英文"}},
                 "required": ["query"],
             },
         },
@@ -337,7 +337,7 @@ def build_system_prompt(deals: list[dict], today: str) -> str:
         f"- {s['id']}｜{s['platform']}｜{s['url']}" for s in sources if s.get("url")
     )
     return f"""你是「免费 Token 情报站」的每日维护助手，今天是 {today}（北京时间）。
-这个站点收集中文互联网上大模型相关的免费 Token / 积分活动：每日签到送积分、每日免费调用额度、新用户赠送 Token、永久免费模型、限时免费或试用活动。
+这个站点收集国内外大模型相关的免费 Token / 积分活动：每日签到送积分、每日免费调用额度、新用户赠送 Token / 免费 credits、永久免费模型（含长期免费层）、限时免费或试用活动。覆盖国内平台（智谱、阿里云、火山、硅基流动、魔搭、腾讯、百度、讯飞、Kimi、MiniMax 等）以及海外平台（Google Gemini、Groq、OpenRouter、GitHub Models、Cloudflare Workers AI、Mistral、Hugging Face、Cerebras、Cohere、Together 等）。
 
 【已有条目】
 {json.dumps(compact, ensure_ascii=False)}
@@ -351,13 +351,14 @@ def build_system_prompt(deals: list[dict], today: str) -> str:
 
 【工作方式】
 1. 先查看「今日自动巡检结果」：有变化的源用 fetch_page 打开核实；没有变化时，从官方源列表挑 2-3 个最可能发布新活动的页面（活动页、定价页、免费额度文档）抓取核实。
-2. 使用 web_search 搜索中文互联网，寻找「新增」的免费活动，或者已有活动的重要变化（额度、有效期、条件、结束）。搜索建议带平台名和「免费」「签到」「积分」「赠送」「token」等词。
+2. 使用 web_search 搜索中文和英文互联网，寻找「新增」的免费活动，或者已有活动的重要变化（额度、有效期、条件、结束）。中文搜索带平台名和「免费」「签到」「积分」「赠送」「token」等词；海外平台用英文搜索，如「<平台名> free tier」「<平台名> free credits」「free API tokens」「rate limits」「pricing」。
 3. 对搜索结果里的候选，使用 fetch_page 打开可信页面核实。优先官方页面（官网、官方文档、官方活动页）。
 4. 最多调用 {MAX_TOOL_CALLS} 次工具；建议 5-6 次搜索 + 3-4 次官方页面抓取，不要全部用完在搜索上。
 5. 必须严格基于搜索结果或抓取页面中真实出现的信息；不要凭空编造活动、额度、链接或日期。如果页面没写清楚，宁可不收或标为需要复核，也不要猜。
-6. 不要收录：纯付费套餐、需要充值才送的活动、邀请返利/拉人头、已明确结束的旧活动、与免费 Token/积分无关的内容。
+6. 不要收录：纯付费套餐、需要充值才送的活动、邀请返利/拉人头、已明确结束的旧活动、与免费 Token/积分无关的内容。海外免费层如果需要绑定信用卡/支付方式才能开通，可以收录，但必须在 condition 与 detail 中写明「需绑定支付方式」。
 7. 已有条目若没有确凿新证据，不要改动。
 8. 每个新条目必须给出能支撑权益说法的官方 URL 和 evidence。
+9. 海外条目的 platform / product 用官方英文原名；额度、价格、rate limit 按官方页面原文写具体数字（如 RPM / RPD / tokens per day / 每月 credits），中文说明写清折算与限制，不要凭印象估算。
 
 【最终输出】
 停止工具调用后，只输出一个 JSON 对象（不要 Markdown 代码块），结构如下：
@@ -554,8 +555,8 @@ def main() -> int:
             "role": "user",
             "content": (
                 f"请开始今天的检索（{today}）。先抓取今日有变化的官方源或官方活动/定价页面，"
-                "再搜索中文平台是否出现新的免费 Token/积分活动，或已有活动是否发生变化，"
-                "最后输出 JSON。"
+                "再搜索中文和英文平台是否出现新的免费 Token/积分活动（含海外免费层、免费 credits），"
+                "或已有活动是否发生变化，最后输出 JSON。"
             ),
         },
     ]
