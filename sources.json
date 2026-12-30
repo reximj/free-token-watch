@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "desc": "每日巡检的官方监控源。check.py 抓取页面文本、与上次快照比对；有变化时写入 data/changes/ 并进入复核队列。",
+    "keywords": ["免费", "赠送", "签到", "积分", "额度", "限时", "trial", "free", "quota", "credit"]
+  },
+  "sources": [
+    {
+      "id": "minimax-code",
+      "platform": "MiniMax",
+      "url": "https://agent.minimaxi.com/docs/code/account/usage",
+      "deals": ["minimax-code-checkin"],
+      "keywords": ["签到", "积分", "Token Plan", "免费"]
+    },
+    {
+      "id": "minimax-hailuo",
+      "platform": "MiniMax 海螺",
+      "url": "https://hailuoai.com/",
+      "deals": ["minimax-hailuo-new"],
+      "keywords": ["积分", "免费", "活动", "试用"]
+    },
+    {
+      "id": "zcode-docs",
+      "platform": "智谱 ZCode",
+      "url": "https://zcode.z.ai/en/docs/configuration",
+      "deals": ["zcode-start-plan"],
+      "keywords": ["Start Plan", "free", "trial", "tokens", "daily"]
+    },
+    {
+      "id": "zhipu-promo",
+      "platform": "智谱 AI",
+      "url": "https://docs.bigmodel.cn/cn/update/promotion",
+      "deals": ["zhipu-coding-trial-card", "zhipu-new-user"],
+      "keywords": ["免费", "体验", "积分", "赠送", "活动"]
+    },
+    {
+      "id": "zhipu-free-model",
+      "platform": "智谱 AI",
+      "url": "https://open.bigmodel.cn/pricing",
+      "deals": ["zhipu-free-models"],
+      "keywords": ["免费", "Flash", "0", "限流"]
+    },
+    {
+      "id": "aliyun-bailian",
+      "platform": "阿里云百炼",
+      "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+      "deals": ["aliyun-bailian-new", "aliyun-bailian-promo"],
+      "keywords": ["免费额度", "有效期", "100万", "变更"]
+    },
+    {
+      "id": "volcengine-ark",
+      "platform": "火山方舟",
+      "url": "https://www.volcengine.com/docs/82379/1159200",
+      "deals": ["volcengine-daily", "volcengine-new-model"],
+      "keywords": ["免费额度", "安心体验", "协作奖励", "开通"]
+    },
+    {
+      "id": "siliconflow-pricing",
+      "platform": "硅基流动",
+      "url": "https://siliconflow.cn/pricing",
+      "deals": ["siliconflow-new", "siliconflow-free-models"],
+      "keywords": ["免费", "0", "新用户", "赠送"]
+    },
+    {
+      "id": "modelscope-free",
+      "platform": "魔搭 ModelScope",
+      "url": "https://www.modelscope.cn/headlines/article/1409",
+      "deals": ["modelscope-daily"],
+      "keywords": ["免费", "每日", "调用", "魔粒"]
+    },
+    {
+      "id": "tencent-hunyuan",
+      "platform": "腾讯混元",
+      "url": "https://cloud.tencent.com/document/product/1729/97731",
+      "deals": ["tencent-hunyuan-lite", "tencent-hunyuan-new"],
+      "keywords": ["免费额度", "永久免费", "资源包", "100万"]
+    },
+    {
+      "id": "baidu-qianfan",
+      "platform": "百度千帆",
+      "url": "https://cloud.baidu.com/product/qianfan.html",
+      "deals": ["baidu-qianfan-new", "baidu-ernie-free"],
+      "keywords": ["免费", "赠送", "ERNIE-Speed", "额度"]
+    },
+    {
+      "id": "xfyun-spark",
+      "platform": "讯飞星火",
+      "url": "https://xinghuo.xfyun.cn/sparkapi",
+      "deals": ["xfyun-spark-lite", "xfyun-spark-promo"],
+      "keywords": ["限时免费", "免费", "Lite", "价格"]
+    },
+    {
+      "id": "deepseek-platform",
+      "platform": "DeepSeek",
+      "url": "https://platform.deepseek.com/",
+      "deals": ["deepseek-new"],
+      "keywords": ["免费", "赠送", "额度", "余额"]
+    },
+    {
+      "id": "jdcloud-jdaip",
+      "platform": "京东云",
+      "url": "https://docs.jdcloud.com/cn/jdaip/personal-package",
+      "deals": ["jdcloud-joybuilder"],
+      "keywords": ["免费", "赠送", "Token Plan", "每日"]
+    },
+    {
+      "id": "qiniu-ai",
+      "platform": "七牛云",
+      "url": "https://www.qiniu.com/ai",
+      "deals": ["qiniu-ai"],
+      "keywords": ["免费", "300万", "资源包", "赠送"]
+    },
+    {
+      "id": "kimi-free-trial",
+      "platform": "Kimi",
+      "url": "https://www.kimi.com/zh-cn/help/kimi-api/api-free-trial",
+      "deals": ["kimi-new"],
+      "keywords": ["代金券", "免费", "赠送", "有效期"]
+    },
+    {
+      "id": "ctyun-tokenhub",
+      "platform": "天翼云",
+      "url": "https://www.ctyun.cn/document/11061839/00000000",
+      "deals": ["ctyun-tokenhub"],
+      "keywords": ["免费", "量包", "活动", "Tokens"]
+    },
+    {
+      "id": "huawei-agentarts",
+      "platform": "华为云",
+      "url": "https://support.huaweicloud.com/lowcode-agentarts/agentarts_05_0186.html",
+      "deals": ["huawei-agentarts"],
+      "keywords": ["免费额度", "Tokens", "2000000"]
+    },
+    {
+      "id": "stepfun-benefits",
+      "platform": "阶跃星辰",
+      "url": "https://www.stepfun.com/subscription/membership-benefits-explanation",
+      "deals": ["stepfun-new"],
+      "keywords": ["免费", "积分", "体验", "限时"]
+    },
+    {
+      "id": "sensetime-raccoon",
+      "platform": "商汤小浣熊",
+      "url": "https://xiaohuanxiong.com/pricing",
+      "deals": ["sensetime-raccoon"],
+      "keywords": ["积分", "免费", "每日", "赠送"]
+    }
+  ]
+}
