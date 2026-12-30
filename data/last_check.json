@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-30 02:30:07",
+  "checked_at": "2026-12-30 02:34:22",
   "sources": {
     "minimax-code": {
       "platform": "MiniMax",
       "url": "https://agent.minimaxi.com/docs/code/account/usage",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "e38f6fe449a7fc74f882e909fd63db26755202f99756daa04211a848d62aabe8",
       "summary": [
@@ -24,7 +24,7 @@
     "minimax-hailuo": {
       "platform": "MiniMax 海螺",
       "url": "https://hailuoai.com/",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "dd043fa32cb3152974ef7fd2184c08f2db6eeadde5c69dbb4487f6d654b72ec0",
       "summary": [],
@@ -37,7 +37,7 @@
     "zcode-docs": {
       "platform": "智谱 ZCode",
       "url": "https://zcode.z.ai/en/docs/configuration",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "7ebffc4832202a5e2554a8c99cee6f70aaed6cfba0a5c8ca6f0322b6bb8515b8",
       "summary": [
@@ -63,7 +63,7 @@
     "zhipu-promo": {
       "platform": "智谱 AI",
       "url": "https://docs.bigmodel.cn/cn/update/promotion",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "3198ffbe22409284b89a6110e25e39f5a4f58b4a6242ce139d1be6d172394ab7",
       "summary": [
@@ -90,7 +90,7 @@
     "zhipu-free-model": {
       "platform": "智谱 AI",
       "url": "https://open.bigmodel.cn/pricing",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "5e48a507d22998aa8e82ac6972facd58bf69191c1101ce5f9f5256391abecd19",
       "summary": [],
@@ -103,7 +103,7 @@
     "aliyun-bailian": {
       "platform": "阿里云百炼",
       "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "286f2de5ddd1b77677c76ddd72a13e36538715210dbd958f3d209f7f641cfb50",
       "summary": [
@@ -130,34 +130,20 @@
     "volcengine-ark": {
       "platform": "火山方舟",
       "url": "https://www.volcengine.com/docs/82379/1159200",
-      "status": "first-run",
-      "http": 200,
+      "status": "failed",
+      "http": null,
       "hash": "9bd0cfe685b98c2ce6a4a66d2f2a5b73f203cb2155cd7819f1819a16f93027c4",
-      "summary": [
-        "开通管理 - 火山方舟 - 火山引擎",
-        "协作奖励计划",
-        "Seedance 模型开通、使用与退订说明",
-        "安心体验模式细则说明",
-        "开通管理",
-        "MCP 云产品一键授权开通相关协议",
-        "火山方舟 平台功能 开通管理",
-        "在 开通管理页 ，您可以清晰了解当前商品的开通状态、免费额度消耗情况、模型用量上限使用情况、推理输入/输出定价、LoRA 精调定价、全量精调定价、模型级别限流。可以在当前页面配置开通/关闭服务、查看模型的接入文档。 ​",
-        "开通模型服务 ​",
-        "点击目标模型的 开通服务 按钮，在弹窗中勾选 全选 及 自动开通新增模型 。开启后，系统将自动为后续新增且支持自动开通的模型开通服务。 ​",
-        "Doubao-Seed-Evolving、Seedance 系列模型不在自动开通范围内，如需使用，请在开通管理页手动开通模型服务。 ​",
-        "开通状态说明 ​"
-      ],
-      "error": null,
+      "summary": [],
+      "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
       "deals": [
         "volcengine-daily",
         "volcengine-new-model"
-      ],
-      "thin": false
+      ]
     },
     "siliconflow-pricing": {
       "platform": "硅基流动",
       "url": "https://siliconflow.cn/pricing",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "098c5c7087a11b7eaf6a6c43d2da4268a608f875c90d43e2d26a0b19a2d42793",
       "summary": [
@@ -184,7 +170,7 @@
     "modelscope-free": {
       "platform": "魔搭 ModelScope",
       "url": "https://www.modelscope.cn/headlines/article/1409",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "2bae7562d5ff86e8a4fde3fc2314e487e98e15b646d665d751751b983a1d39bc",
       "summary": [
@@ -199,7 +185,7 @@
     "tencent-hunyuan": {
       "platform": "腾讯混元",
       "url": "https://cloud.tencent.com/document/product/1729/97731",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "summary": [],
@@ -213,7 +199,7 @@
     "baidu-qianfan": {
       "platform": "百度千帆",
       "url": "https://cloud.baidu.com/product/qianfan.html",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "e44f729893a0014cffa0241f7811aaf295e929016a748ce6362608c0cff012cc",
       "summary": [
@@ -229,7 +215,7 @@
     "xfyun-spark": {
       "platform": "讯飞星火",
       "url": "https://xinghuo.xfyun.cn/sparkapi",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "7f33e20df1278d875174370b46d7b057d9fc1ef110bd54894cf20646ae44071e",
       "summary": [],
@@ -243,7 +229,7 @@
     "deepseek-platform": {
       "platform": "DeepSeek",
       "url": "https://platform.deepseek.com/",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "summary": [],
@@ -256,7 +242,7 @@
     "jdcloud-jdaip": {
       "platform": "京东云",
       "url": "https://docs.jdcloud.com/cn/jdaip/personal-package",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "d3ef44aff53a473624adbeca6cd28ce481a609a97a995cf52060ec5205b9a8f9",
       "summary": [],
@@ -269,7 +255,7 @@
     "qiniu-ai": {
       "platform": "七牛云",
       "url": "https://www.qiniu.com/ai",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "982e49bde3f4e479ce927f9f5b70abb3c5a452493236159e460a98d2dea2ca2c",
       "summary": [
@@ -295,7 +281,7 @@
     "kimi-free-trial": {
       "platform": "Kimi",
       "url": "https://www.kimi.com/zh-cn/help/kimi-api/api-free-trial",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "53ef07cefdbedd27ec95eea326977921003e8f5ee5af5836a5117a04934c7cd9",
       "summary": [
@@ -321,7 +307,7 @@
     "ctyun-tokenhub": {
       "platform": "天翼云",
       "url": "https://www.ctyun.cn/document/11061839/00000000",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "ea6fafd820c8e2d4e20dddbc68fc9608b5e18cdb873ac3aacc83bcd1f592804a",
       "summary": [
@@ -347,7 +333,7 @@
     "huawei-agentarts": {
       "platform": "华为云",
       "url": "https://support.huaweicloud.com/lowcode-agentarts/agentarts_05_0186.html",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "3315117be3a35e40b55978b3fb04bff700e67b0e966958934d34b4fd022fb583",
       "summary": [
@@ -366,7 +352,7 @@
     "stepfun-benefits": {
       "platform": "阶跃星辰",
       "url": "https://www.stepfun.com/subscription/membership-benefits-explanation",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "eebb0b062a8ce021778642c9a6110cfaf001b3f4cbcb7ff902f37f1de3c15117",
       "summary": [
@@ -404,6 +390,7 @@
   },
   "changed": [],
   "failed": [
+    "volcengine-ark",
     "sensetime-raccoon"
   ],
   "thin": [

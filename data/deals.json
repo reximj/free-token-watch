@@ -2,7 +2,7 @@
   "meta": {
     "title": "免费 Token 情报站",
     "subtitle": "中文互联网大模型免费额度 / 签到积分 / 限时活动集合",
-    "updated_at": "2026-12-07",
+    "updated_at": "2026-12-30",
     "version": 1,
     "note": "免费政策变动频繁。每条均标注核实日期与来源；source 为「第三方汇总」的条目建议以官方页面为准。"
   },
@@ -20,7 +20,11 @@
       "source": "官方文档",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["积分", "签到", "Coding"]
+      "tags": [
+        "积分",
+        "签到",
+        "Coding"
+      ]
     },
     {
       "id": "minimax-hailuo-new",
@@ -35,7 +39,11 @@
       "source": "第三方汇总（待官方复核）",
       "verified_at": "2026-12-07",
       "needs_review": true,
-      "tags": ["积分", "多模态", "视频"]
+      "tags": [
+        "积分",
+        "多模态",
+        "视频"
+      ]
     },
     {
       "id": "zcode-start-plan",
@@ -50,7 +58,11 @@
       "source": "官方文档",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["Coding", "tokens", "试用"]
+      "tags": [
+        "Coding",
+        "tokens",
+        "试用"
+      ]
     },
     {
       "id": "zhipu-coding-trial-card",
@@ -65,7 +77,11 @@
       "source": "官方活动页",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["积分", "Coding", "试用"]
+      "tags": [
+        "积分",
+        "Coding",
+        "试用"
+      ]
     },
     {
       "id": "zhipu-free-models",
@@ -80,7 +96,11 @@
       "source": "官方文档",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["永久免费", "API", "OpenAI兼容"]
+      "tags": [
+        "永久免费",
+        "API",
+        "OpenAI兼容"
+      ]
     },
     {
       "id": "zhipu-new-user",
@@ -95,7 +115,10 @@
       "source": "第三方汇总 + 官方平台",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["tokens", "新用户"]
+      "tags": [
+        "tokens",
+        "新用户"
+      ]
     },
     {
       "id": "aliyun-bailian-new",
@@ -110,7 +133,11 @@
       "source": "官方文档",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["tokens", "新用户", "OpenAI兼容"]
+      "tags": [
+        "tokens",
+        "新用户",
+        "OpenAI兼容"
+      ]
     },
     {
       "id": "aliyun-bailian-promo",
@@ -125,7 +152,10 @@
       "source": "第三方汇总（活动已过期风险）",
       "verified_at": "2026-12-07",
       "needs_review": true,
-      "tags": ["tokens", "限时活动"]
+      "tags": [
+        "tokens",
+        "限时活动"
+      ]
     },
     {
       "id": "volcengine-daily",
@@ -140,7 +170,11 @@
       "source": "官方文档 + 第三方核实",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["tokens", "每日刷新", "豆包"]
+      "tags": [
+        "tokens",
+        "每日刷新",
+        "豆包"
+      ]
     },
     {
       "id": "volcengine-new-model",
@@ -155,7 +189,10 @@
       "source": "官方平台",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["tokens", "新用户"]
+      "tags": [
+        "tokens",
+        "新用户"
+      ]
     },
     {
       "id": "siliconflow-new",
@@ -170,7 +207,11 @@
       "source": "第三方汇总",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["tokens", "聚合平台", "新用户"]
+      "tags": [
+        "tokens",
+        "聚合平台",
+        "新用户"
+      ]
     },
     {
       "id": "siliconflow-free-models",
@@ -185,7 +226,10 @@
       "source": "第三方核实",
       "verified_at": "2026-12-07",
       "needs_review": true,
-      "tags": ["永久免费", "工具模型"]
+      "tags": [
+        "永久免费",
+        "工具模型"
+      ]
     },
     {
       "id": "modelscope-daily",
@@ -200,7 +244,11 @@
       "source": "官方公告 + 第三方核实",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["每日刷新", "魔粒", "开源模型"]
+      "tags": [
+        "每日刷新",
+        "魔粒",
+        "开源模型"
+      ]
     },
     {
       "id": "tencent-hunyuan-lite",
@@ -215,7 +263,10 @@
       "source": "官方文档",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["永久免费", "API"]
+      "tags": [
+        "永久免费",
+        "API"
+      ]
     },
     {
       "id": "tencent-hunyuan-new",
@@ -230,7 +281,10 @@
       "source": "官方文档",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["tokens", "新用户"]
+      "tags": [
+        "tokens",
+        "新用户"
+      ]
     },
     {
       "id": "baidu-qianfan-new",
@@ -245,7 +299,10 @@
       "source": "第三方汇总（口径冲突）",
       "verified_at": "2026-12-07",
       "needs_review": true,
-      "tags": ["tokens", "新用户"]
+      "tags": [
+        "tokens",
+        "新用户"
+      ]
     },
     {
       "id": "baidu-ernie-free",
@@ -260,7 +317,10 @@
       "source": "第三方核实",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["永久免费", "API"]
+      "tags": [
+        "永久免费",
+        "API"
+      ]
     },
     {
       "id": "xfyun-spark-lite",
@@ -275,7 +335,10 @@
       "source": "官方平台 + 第三方核实",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["永久免费", "API"]
+      "tags": [
+        "永久免费",
+        "API"
+      ]
     },
     {
       "id": "xfyun-spark-promo",
@@ -290,7 +353,10 @@
       "source": "官方平台",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["限时活动", "旗舰模型"]
+      "tags": [
+        "限时活动",
+        "旗舰模型"
+      ]
     },
     {
       "id": "deepseek-new",
@@ -305,7 +371,10 @@
       "source": "第三方汇总（待官方复核）",
       "verified_at": "2026-12-07",
       "needs_review": true,
-      "tags": ["tokens", "新用户"]
+      "tags": [
+        "tokens",
+        "新用户"
+      ]
     },
     {
       "id": "jdcloud-joybuilder",
@@ -320,7 +389,10 @@
       "source": "第三方汇总",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["tokens", "新用户"]
+      "tags": [
+        "tokens",
+        "新用户"
+      ]
     },
     {
       "id": "qiniu-ai",
@@ -335,7 +407,10 @@
       "source": "第三方汇总",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["tokens", "聚合平台"]
+      "tags": [
+        "tokens",
+        "聚合平台"
+      ]
     },
     {
       "id": "kimi-new",
@@ -350,7 +425,10 @@
       "source": "官方帮助中心",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["代金券", "新用户"]
+      "tags": [
+        "代金券",
+        "新用户"
+      ]
     },
     {
       "id": "ctyun-tokenhub",
@@ -365,7 +443,10 @@
       "source": "官方产品动态",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["tokens", "新用户"]
+      "tags": [
+        "tokens",
+        "新用户"
+      ]
     },
     {
       "id": "huawei-agentarts",
@@ -380,7 +461,10 @@
       "source": "官方文档",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["tokens", "智能体"]
+      "tags": [
+        "tokens",
+        "智能体"
+      ]
     },
     {
       "id": "stepfun-new",
@@ -395,7 +479,11 @@
       "source": "官方页面",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["积分", "试用", "Coding"]
+      "tags": [
+        "积分",
+        "试用",
+        "Coding"
+      ]
     },
     {
       "id": "sensetime-raccoon",
@@ -410,7 +498,11 @@
       "source": "官方定价页",
       "verified_at": "2026-12-07",
       "needs_review": false,
-      "tags": ["积分", "每日刷新", "办公"]
+      "tags": [
+        "积分",
+        "每日刷新",
+        "办公"
+      ]
     }
   ]
 }
