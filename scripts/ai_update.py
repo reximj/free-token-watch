@@ -359,6 +359,7 @@ def build_system_prompt(deals: list[dict], today: str) -> str:
 7. 已有条目若没有确凿新证据，不要改动。
 8. 每个新条目必须给出能支撑权益说法的官方 URL 和 evidence。
 9. 海外条目的 platform / product 用官方英文原名；额度、价格、rate limit 按官方页面原文写具体数字（如 RPM / RPD / tokens per day / 每月 credits），中文说明写清折算与限制，不要凭印象估算。
+10. 海外平台长期存在的免费层（如 Google Gemini API free tier、Groq free tier、OpenRouter :free 模型、GitHub Models 免费调用、Cloudflare Workers AI 每日免费 Neurons、Hugging Face 每月免费 credits、Cerebras 免费层等）如果官方页面写明了具体额度或限制，就应当作为新条目收录（每轮最多 4 条），不要只写在 notes 里却不收录。
 
 【最终输出】
 停止工具调用后，只输出一个 JSON 对象（不要 Markdown 代码块），结构如下：
