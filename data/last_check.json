@@ -1,0 +1,417 @@
+{
+  "checked_at": "2026-12-30 02:30:07",
+  "sources": {
+    "minimax-code": {
+      "platform": "MiniMax",
+      "url": "https://agent.minimaxi.com/docs/code/account/usage",
+      "status": "first-run",
+      "http": 200,
+      "hash": "e38f6fe449a7fc74f882e909fd63db26755202f99756daa04211a848d62aabe8",
+      "summary": [
+        "M Plan 与积分 - MiniMax Code 文档",
+        "M Plan 与积分",
+        "查看 MiniMax Code 的订阅套餐、积分余额和用量额度。",
+        "在设置的用量页面中，你可以查看当前订阅套餐、积分余额、使用额度和发票入口。 订阅套餐",
+        "M Plan 是 MiniMax Code 的订阅套餐，承接并拓展了 Token Plan 的订阅能力。",
+        "MiniMax 积分余额"
+      ],
+      "error": null,
+      "deals": [
+        "minimax-code-checkin"
+      ],
+      "thin": false
+    },
+    "minimax-hailuo": {
+      "platform": "MiniMax 海螺",
+      "url": "https://hailuoai.com/",
+      "status": "first-run",
+      "http": 200,
+      "hash": "dd043fa32cb3152974ef7fd2184c08f2db6eeadde5c69dbb4487f6d654b72ec0",
+      "summary": [],
+      "error": null,
+      "deals": [
+        "minimax-hailuo-new"
+      ],
+      "thin": false
+    },
+    "zcode-docs": {
+      "platform": "智谱 ZCode",
+      "url": "https://zcode.z.ai/en/docs/configuration",
+      "status": "first-run",
+      "http": 200,
+      "hash": "7ebffc4832202a5e2554a8c99cee6f70aaed6cfba0a5c8ca6f0322b6bb8515b8",
+      "summary": [
+        "Start Plan (Free Trial)",
+        "New users can claim a Start Plan after signing in to ZCode. It is free and meant for trying ZCode Agent in real projects before deciding whether to upgrade to a GLM Coding Plan. The Start Plan has its own Start Plan entry on the left of Model settings:",
+        "According to the Upgrade Plan page, the Start Plan lasts 5 days and provides 8 million tokens per day for GLM models:",
+        "Model Daily trial quota",
+        "GLM-5.4 3 million tokens / day",
+        "GLM-5.3-Flash 5 million tokens / day",
+        "Note: the trial lasts 5 days only and expires afterwards — it is not an ongoing daily allowance. The exact quota and available models are shown on the Start Plan page after you sign in.",
+        "Need more than the trial quota? You don't have to leave ZCode: click the For Individuals or For Teams card on the provider page and, after signing in, the Upgrade Plan page opens. There you can browse the GLM Coding plans (Lite / Pro / Max), pick monthly, quarterly, or yearly billing, and complete the purchase. Existing subscribers can also manage their current plan and check quota status here.",
+        "Start Plan and Coding Plans",
+        "As with BigModel, new users can use the Start Plan from the Start Plan page on the left after signing in. You can also click the For Individuals card to buy a GLM Coding Plan (Lite / Pro / Max, priced in USD) on the Upgrade Plan page, with monthly, quarterly, or yearly billing. The new plans meter usage in credits and add a weekly allowance — see the Coding Plan Revision Notice .",
+        "Context window How many tokens the model can handle at once. ZCode uses it to manage context and automatic compaction. Do not exceed the model's real limit.",
+        "Max output tokens The maximum number of tokens one request may generate, i.e. the length cap for a single reply. With Smart configuration on, leaving it empty keeps the recommended value; with it off, the field is required."
+      ],
+      "error": null,
+      "deals": [
+        "zcode-start-plan"
+      ],
+      "thin": false
+    },
+    "zhipu-promo": {
+      "platform": "智谱 AI",
+      "url": "https://docs.bigmodel.cn/cn/update/promotion",
+      "status": "first-run",
+      "http": 200,
+      "hash": "3198ffbe22409284b89a6110e25e39f5a4f58b4a6242ce139d1be6d172394ab7",
+      "summary": [
+        "上新活动 - 智谱AI开放文档",
+        "上新活动",
+        "Back to top 活动一：GLM Coding Plan 编码畅享计划",
+        "活动二：拼好模 · 邀请有礼",
+        "活动三：精选资源包 · 专享特惠",
+        "活动四：先行者专属权益",
+        "活动五：推荐有礼 · 共享 Tokens",
+        "您好！我们荣幸地宣布，平台正式发布全新一代基座大模型—— GLM-4.6 与 GLM-4.5 系列模型 。为了回馈广大用户的长期支持与信赖，我们特别推出专属优惠活动，邀您体验智谱最新最强大的模型。",
+        "活动一：GLM Coding Plan 编码畅享计划",
+        "活动内容：活动期间，GLM Coding Plan 低至 20 元/月，适用于 Claude Code、Cline 等主流编码工具，独家升级支持联网搜索 & 多模态理解，畅享高额用量。",
+        "为回馈用户支持，我们重磅推出 「拼好模」活动 —— 邀请好友一起订阅 GLM Coding Plan，双方都能获得专属优惠与奖励，越邀越划算，惊喜不停， 立即开拼 ！",
+        "活动内容："
+      ],
+      "error": null,
+      "deals": [
+        "zhipu-coding-trial-card",
+        "zhipu-new-user"
+      ],
+      "thin": false
+    },
+    "zhipu-free-model": {
+      "platform": "智谱 AI",
+      "url": "https://open.bigmodel.cn/pricing",
+      "status": "first-run",
+      "http": 200,
+      "hash": "5e48a507d22998aa8e82ac6972facd58bf69191c1101ce5f9f5256391abecd19",
+      "summary": [],
+      "error": null,
+      "deals": [
+        "zhipu-free-models"
+      ],
+      "thin": true
+    },
+    "aliyun-bailian": {
+      "platform": "阿里云百炼",
+      "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+      "status": "first-run",
+      "http": 200,
+      "hash": "286f2de5ddd1b77677c76ddd72a13e36538715210dbd958f3d209f7f641cfb50",
+      "summary": [
+        "新人免费额度获取及用完即停开关规则-大模型服务平台百炼(Model Studio)-阿里云帮助中心",
+        "新人免费额度",
+        "当您首次开通阿里云百炼时，平台会自动为您发放各模型的新人专属免费额度。",
+        "仅华北 2（北京）地域模型享有免费额度，其他地域无免费额度。",
+        "开通阿里云百炼需先完成 实名认证 ，未完成实名认证不发放免费额度。",
+        "免费额度用完后自动转为按量付费。如需避免意外扣费，可提前开启 免费额度用完即停 ，额度耗尽时服务自动停止。",
+        "免费额度的有效期为 90 天，从开通阿里云百炼、模型发布或模型申请通过之日起计算（以较晚者为准）。额度到期或耗尽后，继续调用模型推理服务将 产生计费 。",
+        "重要 2025 年 9 月 8 日 11 点 前已开通阿里云百炼的用户，免费额度有效期可能不足 90 天；在此之后开通的用户有效期为 90 天。详情参考 阿里云百炼新人免费额度有效期调整通知 。",
+        "免费额度过期后自动失效，不支持补发、延期或重置：",
+        "额度有效期内是否使用均不会暂停计时；",
+        "同一实名认证主体下重新注册账号，无法再次领取新人免费额度。",
+        "免费额度仅抵扣模型 实时推理 （调用）产生的费用。"
+      ],
+      "error": null,
+      "deals": [
+        "aliyun-bailian-new",
+        "aliyun-bailian-promo"
+      ],
+      "thin": false
+    },
+    "volcengine-ark": {
+      "platform": "火山方舟",
+      "url": "https://www.volcengine.com/docs/82379/1159200",
+      "status": "first-run",
+      "http": 200,
+      "hash": "9bd0cfe685b98c2ce6a4a66d2f2a5b73f203cb2155cd7819f1819a16f93027c4",
+      "summary": [
+        "开通管理 - 火山方舟 - 火山引擎",
+        "协作奖励计划",
+        "Seedance 模型开通、使用与退订说明",
+        "安心体验模式细则说明",
+        "开通管理",
+        "MCP 云产品一键授权开通相关协议",
+        "火山方舟 平台功能 开通管理",
+        "在 开通管理页 ，您可以清晰了解当前商品的开通状态、免费额度消耗情况、模型用量上限使用情况、推理输入/输出定价、LoRA 精调定价、全量精调定价、模型级别限流。可以在当前页面配置开通/关闭服务、查看模型的接入文档。 ​",
+        "开通模型服务 ​",
+        "点击目标模型的 开通服务 按钮，在弹窗中勾选 全选 及 自动开通新增模型 。开启后，系统将自动为后续新增且支持自动开通的模型开通服务。 ​",
+        "Doubao-Seed-Evolving、Seedance 系列模型不在自动开通范围内，如需使用，请在开通管理页手动开通模型服务。 ​",
+        "开通状态说明 ​"
+      ],
+      "error": null,
+      "deals": [
+        "volcengine-daily",
+        "volcengine-new-model"
+      ],
+      "thin": false
+    },
+    "siliconflow-pricing": {
+      "platform": "硅基流动",
+      "url": "https://siliconflow.cn/pricing",
+      "status": "first-run",
+      "http": 200,
+      "hash": "098c5c7087a11b7eaf6a6c43d2da4268a608f875c90d43e2d26a0b19a2d42793",
+      "summary": [
+        "2026 年 12 月 9 日 20 点前创建的旧版 API Key 将于 2027 年 1 月 1 日 0 点失效，请在此前创建新 Key 并轮换。 详见平台公告",
+        "费用发生时段: 0点～2点/8点～24点 ¥ 2.00",
+        "费用发生时段: 0点～2点/8点～24点 ¥ 8.00",
+        "费用发生时段: 0点～2点/8点～24点 ¥ 0.04",
+        "费用发生时段: 2点～8点 ¥ 1.00",
+        "费用发生时段: 2点～8点 ¥ 4.00",
+        "费用发生时段: 2点～8点 ¥ 0.02",
+        "费用发生时段: 2点～8点 ¥ 1.50",
+        "费用发生时段: 2点～8点 ¥ 4.50",
+        "费用发生时段: 2点～8点 ¥ 0.15",
+        "费用发生时段: 0点～2点/8点～24点 ¥ 3.00",
+        "费用发生时段: 0点～2点/8点～24点 ¥ 9.00"
+      ],
+      "error": null,
+      "deals": [
+        "siliconflow-new",
+        "siliconflow-free-models"
+      ],
+      "thin": false
+    },
+    "modelscope-free": {
+      "platform": "魔搭 ModelScope",
+      "url": "https://www.modelscope.cn/headlines/article/1409",
+      "status": "first-run",
+      "http": 200,
+      "hash": "2bae7562d5ff86e8a4fde3fc2314e487e98e15b646d665d751751b983a1d39bc",
+      "summary": [
+        "魔搭平台免费资源list"
+      ],
+      "error": null,
+      "deals": [
+        "modelscope-daily"
+      ],
+      "thin": true
+    },
+    "tencent-hunyuan": {
+      "platform": "腾讯混元",
+      "url": "https://cloud.tencent.com/document/product/1729/97731",
+      "status": "first-run",
+      "http": 200,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [],
+      "error": null,
+      "deals": [
+        "tencent-hunyuan-lite",
+        "tencent-hunyuan-new"
+      ],
+      "thin": true
+    },
+    "baidu-qianfan": {
+      "platform": "百度千帆",
+      "url": "https://cloud.baidu.com/product/qianfan.html",
+      "status": "first-run",
+      "http": 200,
+      "hash": "e44f729893a0014cffa0241f7811aaf295e929016a748ce6362608c0cff012cc",
+      "summary": [
+        "一个订阅，多模型共享统一额度，按需切换"
+      ],
+      "error": null,
+      "deals": [
+        "baidu-qianfan-new",
+        "baidu-ernie-free"
+      ],
+      "thin": false
+    },
+    "xfyun-spark": {
+      "platform": "讯飞星火",
+      "url": "https://xinghuo.xfyun.cn/sparkapi",
+      "status": "first-run",
+      "http": 200,
+      "hash": "7f33e20df1278d875174370b46d7b057d9fc1ef110bd54894cf20646ae44071e",
+      "summary": [],
+      "error": null,
+      "deals": [
+        "xfyun-spark-lite",
+        "xfyun-spark-promo"
+      ],
+      "thin": true
+    },
+    "deepseek-platform": {
+      "platform": "DeepSeek",
+      "url": "https://platform.deepseek.com/",
+      "status": "first-run",
+      "http": 200,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [],
+      "error": null,
+      "deals": [
+        "deepseek-new"
+      ],
+      "thin": true
+    },
+    "jdcloud-jdaip": {
+      "platform": "京东云",
+      "url": "https://docs.jdcloud.com/cn/jdaip/personal-package",
+      "status": "first-run",
+      "http": 200,
+      "hash": "d3ef44aff53a473624adbeca6cd28ce481a609a97a995cf52060ec5205b9a8f9",
+      "summary": [],
+      "error": null,
+      "deals": [
+        "jdcloud-joybuilder"
+      ],
+      "thin": false
+    },
+    "qiniu-ai": {
+      "platform": "七牛云",
+      "url": "https://www.qiniu.com/ai",
+      "status": "first-run",
+      "http": 200,
+      "hash": "982e49bde3f4e479ce927f9f5b70abb3c5a452493236159e460a98d2dea2ca2c",
+      "summary": [
+        "买套餐或资源包",
+        "选择订阅套餐或资源包，为模型调用准备可用额度。",
+        "FREE MODEL CAMPAIGN 限时免费，先到先用",
+        "Conatus 限时免费模型",
+        "聚合多个顶级模型的通用能力，统一 API 即刻接入。本模型仅支持消耗活动每日免费 Token 额度，额度用尽后调用将直接报错；充值可提升每日免费额度，不扣减账户余额、资源包、订阅额度或积分。",
+        "TOKEN PACKAGES 按调用规模，选择更合适的资源包",
+        "预付资源包折扣更清晰，适合模型体验、业务验证和稳定调用。",
+        "更多资源包",
+        "10 亿国产模型融合资源包",
+        "资源包价格 ¥3400 原价 ¥4000",
+        "5 亿国产模型融合资源包",
+        "资源包价格 ¥1800 原价 ¥2000"
+      ],
+      "error": null,
+      "deals": [
+        "qiniu-ai"
+      ],
+      "thin": false
+    },
+    "kimi-free-trial": {
+      "platform": "Kimi",
+      "url": "https://www.kimi.com/zh-cn/help/kimi-api/api-free-trial",
+      "status": "first-run",
+      "http": 200,
+      "hash": "53ef07cefdbedd27ec95eea326977921003e8f5ee5af5836a5117a04934c7cd9",
+      "summary": [
+        "Kimi 开放平台免费试用与代金券说明 - Kimi 帮助中心",
+        "免费测试权益",
+        "帮助中心 Kimi API与企业合作 免费测试权益",
+        "Kimi 开放平台为符合条件的国内用户提供 15 元代金券 ，便于在正式接入前测试模型能力。",
+        "领取条件 ： 完成首次充值后 可领取 15 元代金券（注册或仅完成认证不会自动发放）。",
+        "有效期 ：代金券自发放之日起 3 个月 内有效，过期自动失效。",
+        "不支持 ：高速版 kimi-k3.1-pro-highspeed 不适用该代金券。",
+        "代金券使用说明",
+        "代金券自动应用于支持模型的 API 调用消耗，无需手动激活。",
+        "扣费时 优先使用代金券余额 ，再扣除充值现金余额。",
+        "代金券用完后",
+        "代金券用尽后，API 调用将从充值现金余额中扣费。若账户可用余额不足，API 将返回 429 exceeded_current_quota_error 。你可以在控制台随时充值，到账后即可继续调用。"
+      ],
+      "error": null,
+      "deals": [
+        "kimi-new"
+      ],
+      "thin": false
+    },
+    "ctyun-tokenhub": {
+      "platform": "天翼云",
+      "url": "https://www.ctyun.cn/document/11061839/00000000",
+      "status": "first-run",
+      "http": 200,
+      "hash": "ea6fafd820c8e2d4e20dddbc68fc9608b5e18cdb873ac3aacc83bcd1f592804a",
+      "summary": [
+        "天翼云最新优惠活动，涵盖免费试用，产品折扣等，助您降本增效！",
+        "热门活动",
+        "免费活动",
+        "免费试用中心",
+        "HOT 多款云产品免费试用，快来开启云上之旅",
+        "市场活动",
+        "包周期计费模式-Tokens量包",
+        "免费量包",
+        "2.免费量包能力上线，替代原免费体验能力；免费体验与免费量包属同一权益，同一模型限领一次，已开通免费体验的模型不可再领取免费量包",
+        "免费量包 TokenPlan企业版",
+        "2.优化“在线推理”页面中“开启服务”的判断条件：仅购买Tokens量包下可直接开启服务进行调用",
+        "④“编程TokenPlan”和“Tokens量包”合并进入【TokenPlan】模块，菜单位置移动到【模型观测】模块后"
+      ],
+      "error": null,
+      "deals": [
+        "ctyun-tokenhub"
+      ],
+      "thin": false
+    },
+    "huawei-agentarts": {
+      "platform": "华为云",
+      "url": "https://support.huaweicloud.com/lowcode-agentarts/agentarts_05_0186.html",
+      "status": "first-run",
+      "http": 200,
+      "hash": "3315117be3a35e40b55978b3fb04bff700e67b0e966958934d34b4fd022fb583",
+      "summary": [
+        "免费额度说明",
+        "开通AgentArts后，平台默认提供2,000,000Tokens的免费使用额度，无需额外配置，可用于模型调测、智能体试运行。",
+        "如果免费额度用完或通过API接口调用智能体，您需要开通MaaS对应的模型服务并完成鉴权配置，此时将按照 MaaS模型即服务 实际调用量（Token）进行计费（详见 MaaS模型即服务价格 ）。具体操作请参见 接入预置的付费模型 。",
+        "免费额度用完了怎么办 免费额度用完后，需要配置华为云MaaS服务的模型API Key，具体操作请参见 接入华为云MaaS服务付费模型 。",
+        "开通后不使用会收费吗 免费额度仅用于模型调测、智能体试运行。不使用则不产生费用。超出免费额度或智能体部署后，只有实际调用才会产生费用，按MaaS计费规则执行。模型的调用量统计可在 MaaS服务控制台 查看。 图2 查看MaaS调用统计"
+      ],
+      "error": null,
+      "deals": [
+        "huawei-agentarts"
+      ],
+      "thin": false
+    },
+    "stepfun-benefits": {
+      "platform": "阶跃星辰",
+      "url": "https://www.stepfun.com/subscription/membership-benefits-explanation",
+      "status": "first-run",
+      "http": 200,
+      "hash": "eebb0b062a8ce021778642c9a6110cfaf001b3f4cbcb7ff902f37f1de3c15117",
+      "summary": [
+        "会员权益分为 1 个限时周卡体验档和 4 个按月正式订阅档，针对新用户限时免费体验 7 天：",
+        "尝鲜周卡 ：初次好奇，尝鲜体验；",
+        "限时免费体验（7天）",
+        "阶跃AI新注册用户专属福利，从注册完成起三日内连续登录将共计获得 160 积分，享 7 个完整自然日的全功能体验，零门槛感受 StepClaw 核心能力。包含的权益如下：",
+        "积分范围内，7 天全功能免费体验，注册即生效",
+        "尝鲜周卡专为初次好奇的用户打造，7 天完整体验，零门槛使用完整核心能力。周卡包含的权益如下：",
+        "250 积分，一周全功能体验",
+        "StepFun 模型额度 1300 积分 4500 积分 10000 积分 27000 积分",
+        "积分有效期内，您即可享受专属 7×24 云端托管（含计算与存储资源）。",
+        "当您的最后一笔积分过期后，云端资源将继续为您保留 7 天；7 天后将永久关停并释放资源，届时您的相关数据和资源都将清空。请您务必关注积分有效期，及时续费或备份数据。",
+        "除限时包周权益外，包月的会员权益在订阅期间均将以月为周期发放，会员权益有效期自订阅生效之日起算，有效期为购买日起至次月的同日。有效期内未使用的会员权益（如模型额度）将在到期后自动失效。到期未使用的会员权益，不予退款、结转、退换。",
+        "为了确保所有用户都能获得流畅的体验，阶跃AI会员可能会设置使用限制，例如高并发下的请求上限，尤其是在高需求时段。这些限制可能会根据系统状况而有所不同。"
+      ],
+      "error": null,
+      "deals": [
+        "stepfun-new"
+      ],
+      "thin": false
+    },
+    "sensetime-raccoon": {
+      "platform": "商汤小浣熊",
+      "url": "https://xiaohuanxiong.com/pricing",
+      "status": "failed",
+      "http": null,
+      "hash": null,
+      "summary": [],
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "deals": [
+        "sensetime-raccoon"
+      ]
+    }
+  },
+  "changed": [],
+  "failed": [
+    "sensetime-raccoon"
+  ],
+  "thin": [
+    "zhipu-free-model",
+    "modelscope-free",
+    "tencent-hunyuan",
+    "xfyun-spark",
+    "deepseek-platform"
+  ],
+  "review_queue": []
+}

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免费 Token 情报站</title>
+<style>
+  :root{
+    --bg:#f6f7fb;
+    --card:#ffffff;
+    --ink:#14161c;
+    --ink-2:#4d5464;
+    --ink-3:#7b8496;
+    --line:#e6e9f0;
+    --accent:#3452ff;
+    --accent-soft:#eef1ff;
+    --shadow:0 1px 2px rgba(18,24,40,.04),0 8px 24px rgba(18,24,40,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Inter","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 420px at 12% -8%, #e7ecff 0%, rgba(231,236,255,0) 65%),
+      radial-gradient(700px 380px at 92% 0%, #e6f8f6 0%, rgba(230,248,246,0) 60%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace;font-size:.92em;background:#f0f2f8;padding:1px 5px;border-radius:4px}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:48px 24px 72px}
+
+  header.hero{padding:8px 0 28px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--ink-3)}
+  h1{font-size:clamp(30px,4.2vw,46px);line-height:1.12;letter-spacing:-.02em;margin:14px 0 10px;font-weight:750}
+  .sub{font-size:16px;color:var(--ink-2);max-width:760px;line-height:1.7;margin:0}
+  .stamp{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:20px;font-size:13px;color:var(--ink-3);align-items:center}
+  .dot{width:7px;height:7px;border-radius:50%;background:#19b37a;box-shadow:0 0 0 4px rgba(25,179,122,.14);display:inline-block;margin-right:7px}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin:26px 0 30px}
+  .stat{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:14px;
+    padding:16px 18px;text-align:left;cursor:pointer;box-shadow:var(--shadow);transition:.18s;font:inherit}
+  .stat:hover{transform:translateY(-2px);border-color:#cfd6ff}
+  .stat-num{display:block;font-size:26px;font-weight:750;letter-spacing:-.02em}
+  .stat-label{display:block;font-size:12.5px;color:var(--ink-3);margin-top:3px}
+
+  .toolbar{position:sticky;top:0;z-index:20;background:rgba(246,247,251,.86);
+    backdrop-filter:blur(12px);padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+  .toolbar-inner{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .search{flex:1 1 260px;position:relative}
+  .search input{width:100%;padding:11px 14px 11px 38px;border:1px solid var(--line);border-radius:11px;
+    background:var(--card);font:inherit;font-size:14px;outline:none;transition:.18s;color:var(--ink)}
+  .search input:focus{border-color:#b9c4ff;box-shadow:0 0 0 4px rgba(52,82,255,.09)}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--ink-3)}
+  select{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);
+    font:inherit;font-size:14px;color:var(--ink-2);outline:none;cursor:pointer}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    padding:9px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;transition:.15s}
+  .chip:hover{border-color:#c7d0ff;color:var(--ink)}
+  .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .result-line{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 16px;font-size:13px;color:var(--ink-3)}
+  .result-line b{color:var(--ink);font-size:15px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.18s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(18,24,40,.05),0 16px 36px rgba(18,24,40,.09);border-color:#dfe4f2}
+  .card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .titles h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+  .product{margin:3px 0 0;font-size:12.5px;color:var(--ink-3)}
+  .badge{flex:none;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .t-signin{background:#fff4e0;color:#9a5b00}
+  .t-daily{background:#e8f0ff;color:#1f47c4}
+  .t-oneoff{background:#e6f8ef;color:#0b7a4b}
+  .t-forever{background:#e2f7f6;color:#0a6e6b}
+  .t-promo{background:#ffe9ee;color:#b01a44}
+  .t-trial{background:#f1e9ff;color:#5b2bb5}
+
+  .benefit{margin:14px 0 8px;font-size:18px;line-height:1.45;font-weight:680;letter-spacing:-.01em}
+  .flag{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:600;color:#9a5b00;
+    background:#fff4e0;border-radius:999px;padding:2px 7px;vertical-align:2px}
+  .detail{margin:0 0 14px;font-size:13px;line-height:1.72;color:var(--ink-2)}
+  .meta{margin:auto 0 0;padding:12px 0 0;border-top:1px dashed var(--line);display:grid;gap:7px}
+  .meta div{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:12.5px}
+  .meta dt{color:var(--ink-3)}
+  .meta dd{margin:0;color:var(--ink-2);line-height:1.55}
+  .card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+  .card-bottom a{font-weight:600;white-space:nowrap}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:26px;box-shadow:var(--shadow)}
+  .panel h2{font-size:17px;margin:0 0 8px;letter-spacing:-.01em}
+  .panel-note{margin:0 0 16px;font-size:13px;color:var(--ink-3);line-height:1.7}
+  .panel.review{border-color:#ffe0b0;background:linear-gradient(180deg,#fffaf0,#fff)}
+  .panel.review h2{color:#8a4b00}
+  .count{font-size:12px;background:#ffe9c7;color:#8a4b00;border-radius:999px;padding:2px 8px;vertical-align:2px}
+  .panel ul{margin:0;padding-left:18px;font-size:13.5px;line-height:2;color:var(--ink-2)}
+  details{border-top:1px solid var(--line);padding:12px 0 4px}
+  details summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+  pre{white-space:pre-wrap;word-break:break-word;background:#f7f8fc;border:1px solid var(--line);
+    border-radius:10px;padding:14px;font-size:12.5px;line-height:1.7;color:#3c4354;max-height:360px;overflow:auto}
+
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+  .how-item{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fbfcff}
+  .how-item h3{margin:0 0 8px;font-size:14px}
+  .how-item p{margin:0 0 10px;font-size:12.5px;color:var(--ink-2);line-height:1.7}
+  .how-item pre{margin:0;max-height:none;font-size:12px}
+
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.9}
+  .empty{display:none;padding:48px 0;text-align:center;color:var(--ink-3);font-size:14px}
+  @media (max-width:640px){
+    .wrap{padding:32px 16px 56px}
+    .grid{grid-template-columns:1fr}
+    .toolbar{top:-1px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">Free Token Watch</span>
+    <h1>免费 Token 情报站</h1>
+    <p class="sub">中文互联网大模型免费额度 / 签到积分 / 限时活动集合</p>
+    <div class="stamp">
+      <span><span class="dot"></span>最后更新 2026-12-07</span>
+      <span>收录 <b>27</b> 条 · 覆盖 <b>17</b> 个平台</span>
+      <span>数据源：官方文档 / 官方活动页 / 第三方汇总</span>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"><button class="stat" data-jump="signin"><span class="stat-num">1</span><span class="stat-label">签到积分</span></button>
+<button class="stat" data-jump="daily"><span class="stat-num">3</span><span class="stat-label">每日刷新</span></button>
+<button class="stat" data-jump="oneoff"><span class="stat-num">13</span><span class="stat-label">新用户赠送</span></button>
+<button class="stat" data-jump="forever"><span class="stat-num">5</span><span class="stat-label">永久免费</span></button>
+<button class="stat" data-jump="promo"><span class="stat-num">2</span><span class="stat-label">限时活动</span></button>
+<button class="stat" data-jump="trial"><span class="stat-num">3</span><span class="stat-label">限时试用</span></button></section>
+
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="q" type="search" placeholder="搜索平台、产品、权益关键词，如「签到」「豆包」">
+      </div>
+      <select id="platform"><option value="all">全部平台</option>
+<option value="DeepSeek">DeepSeek</option>
+<option value="MiniMax（稀宇科技）">MiniMax（稀宇科技）</option>
+<option value="七牛云">七牛云</option>
+<option value="京东云">京东云</option>
+<option value="华为云">华为云</option>
+<option value="商汤科技">商汤科技</option>
+<option value="天翼云">天翼云</option>
+<option value="智谱 AI">智谱 AI</option>
+<option value="月之暗面 Kimi">月之暗面 Kimi</option>
+<option value="火山引擎">火山引擎</option>
+<option value="百度智能云">百度智能云</option>
+<option value="硅基流动">硅基流动</option>
+<option value="科大讯飞">科大讯飞</option>
+<option value="腾讯云">腾讯云</option>
+<option value="阶跃星辰">阶跃星辰</option>
+<option value="阿里云">阿里云</option>
+<option value="魔搭 ModelScope">魔搭 ModelScope</option></select>
+      <div class="chips" id="chips"><button class="chip active" data-filter="all">全部</button>
+<button class="chip" data-filter="signin">签到积分</button>
+<button class="chip" data-filter="daily">每日刷新</button>
+<button class="chip" data-filter="oneoff">新用户赠送</button>
+<button class="chip" data-filter="forever">永久免费</button>
+<button class="chip" data-filter="promo">限时活动</button>
+<button class="chip" data-filter="trial">限时试用</button></div>
+    </div>
+  </div>
+
+  <div class="result-line"><span>当前显示 <b id="shown">27</b> 条</span><a href="data/deals.md" target="_blank">下载 Markdown 清单 →</a></div>
+
+  <main class="grid" id="grid">
+      <article class="card" data-type="signin" data-platform="MiniMax（稀宇科技）"
+               data-search="minimax（稀宇科技） minimax code 每日签到 400 积分 连续签到第 4 天、第 7 天单日奖励加码至 1000 积分；完成一周签到累计约 4000 积分。积分可累计使用，自到账起 30 天内有效。 积分 签到 coding">
+        <div class="card-top">
+          <div class="titles">
+            <h3>MiniMax（稀宇科技）</h3>
+            <p class="product">MiniMax Code</p>
+          </div>
+          <span class="badge t-signin">签到积分</span>
+        </div>
+        <p class="benefit">每日签到 400 积分</p>
+        <p class="detail">连续签到第 4 天、第 7 天单日奖励加码至 1000 积分；完成一周签到累计约 4000 积分。积分可累计使用，自到账起 30 天内有效。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>长期，每日刷新</dd></div>
+          <div><dt>领取条件</dt><dd>登录 MiniMax Code 完成每日签到</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方文档 · 核实 2026-12-07</span>
+          <a href="https://agent.minimaxi.com/docs/code/account/usage" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="daily" data-platform="商汤科技"
+               data-search="商汤科技 小浣熊 免费版每日 300 积分 免费版 ¥0 永久，每日赠送 300 积分，每日 0 点重置、不累计，仅限标准模型。付费版为每日 500 积分 + 每月 10000 积分，团队版每日 1000 积分/人 + 每月 30000 积分/人。免费版含 ai 对话、ppt 标准模式、全部模板、每对话 5 个文件（80mb）、500mb 存储。 积分 每日刷新 办公">
+        <div class="card-top">
+          <div class="titles">
+            <h3>商汤科技</h3>
+            <p class="product">小浣熊</p>
+          </div>
+          <span class="badge t-daily">每日刷新</span>
+        </div>
+        <p class="benefit">免费版每日 300 积分</p>
+        <p class="detail">免费版 ¥0 永久，每日赠送 300 积分，每日 0 点重置、不累计，仅限标准模型。付费版为每日 500 积分 + 每月 10000 积分，团队版每日 1000 积分/人 + 每月 30000 积分/人。免费版含 AI 对话、PPT 标准模式、全部模板、每对话 5 个文件（80MB）、500MB 存储。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>长期，每日刷新</dd></div>
+          <div><dt>领取条件</dt><dd>注册小浣熊即可使用免费版</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方定价页 · 核实 2026-12-07</span>
+          <a href="https://xiaohuanxiong.com/pricing" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="daily" data-platform="火山引擎"
+               data-search="火山引擎 火山方舟（豆包） 每日最高 200 万 tokens 协作奖励计划每日自动刷新，最高 200 万 tokens（企业 500 万），用不完不累积。覆盖豆包系列、deepseek-v3.2、kimi-k2 等主流模型。单日额度在国内平台中最大。 tokens 每日刷新 豆包">
+        <div class="card-top">
+          <div class="titles">
+            <h3>火山引擎</h3>
+            <p class="product">火山方舟（豆包）</p>
+          </div>
+          <span class="badge t-daily">每日刷新</span>
+        </div>
+        <p class="benefit">每日最高 200 万 tokens</p>
+        <p class="detail">协作奖励计划每日自动刷新，最高 200 万 tokens（企业 500 万），用不完不累积。覆盖豆包系列、DeepSeek-V3.2、Kimi-K2 等主流模型。单日额度在国内平台中最大。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>长期，每日刷新</dd></div>
+          <div><dt>领取条件</dt><dd>注册火山引擎并加入协作奖励计划，控制台手动开通模型</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方文档 + 第三方核实 · 核实 2026-12-07</span>
+          <a href="https://www.volcengine.com/docs/82379/1159200" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="daily" data-platform="魔搭 ModelScope"
+               data-search="魔搭 modelscope modelscope 推理 api 每日 2000 次调用 + 每日 200 魔粒 每账号 2000 次/天，北京时间 0 点重置、不跨日累计；热门单模型常见另有 ≤500 次/天的上限，超额返回 429。每日登录领 200 魔粒，绑定已实名阿里云再加 50，魔粒发放后 24 小时内有效；api 调用每次约 0.5 / 1 / 2 魔粒。需绑定已实名阿里云账号，使用 ms- 开头的 access token。官方明确不适用于高并发 / sla 场景。 每日刷新 魔粒 开源模型">
+        <div class="card-top">
+          <div class="titles">
+            <h3>魔搭 ModelScope</h3>
+            <p class="product">ModelScope 推理 API</p>
+          </div>
+          <span class="badge t-daily">每日刷新</span>
+        </div>
+        <p class="benefit">每日 2000 次调用 + 每日 200 魔粒</p>
+        <p class="detail">每账号 2000 次/天，北京时间 0 点重置、不跨日累计；热门单模型常见另有 ≤500 次/天的上限，超额返回 429。每日登录领 200 魔粒，绑定已实名阿里云再加 50，魔粒发放后 24 小时内有效；API 调用每次约 0.5 / 1 / 2 魔粒。需绑定已实名阿里云账号，使用 ms- 开头的 Access Token。官方明确不适用于高并发 / SLA 场景。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>长期，每日刷新</dd></div>
+          <div><dt>领取条件</dt><dd>注册魔搭 + 绑定已实名阿里云账号 + 验证邮箱</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方公告 + 第三方核实 · 核实 2026-12-07</span>
+          <a href="https://www.modelscope.cn/headlines/article/1409" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="oneoff" data-platform="DeepSeek"
+               data-search="deepseek deepseek 开放平台 新用户 300 万 tokens（30 天） 新用户赠送约 300 万 tokens，30 天有效（年初为 500 万，已缩水）。定价本身极低，编程与推理能力强。该数字来自第三方汇总，注册后以控制台显示为准。 tokens 新用户">
+        <div class="card-top">
+          <div class="titles">
+            <h3>DeepSeek</h3>
+            <p class="product">DeepSeek 开放平台</p>
+          </div>
+          <span class="badge t-oneoff">新用户赠送</span>
+        </div>
+        <p class="benefit">新用户 300 万 tokens（30 天）<span class="flag">需复核</span></p>
+        <p class="detail">新用户赠送约 300 万 tokens，30 天有效（年初为 500 万，已缩水）。定价本身极低，编程与推理能力强。该数字来自第三方汇总，注册后以控制台显示为准。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>30 天</dd></div>
+          <div><dt>领取条件</dt><dd>新用户注册</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">第三方汇总（待官方复核） · 核实 2026-12-07</span>
+          <a href="https://platform.deepseek.com/" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="oneoff" data-platform="MiniMax（稀宇科技）"
+               data-search="minimax（稀宇科技） 海螺 ai 新用户欢迎积分包 + 新模型每日试用积分 2025-06-18 起注册的新用户有一次性的欢迎积分包（授予后 3 天到期、每人限一份）；新模型上线期可能提供每日免费试用积分，当日刷新、不累积。积分消耗参考：768p 6 秒 25 积分、1080p 6 秒 50 积分。 积分 多模态 视频">
+        <div class="card-top">
+          <div class="titles">
+            <h3>MiniMax（稀宇科技）</h3>
+            <p class="product">海螺 AI</p>
+          </div>
+          <span class="badge t-oneoff">新用户赠送</span>
+        </div>
+        <p class="benefit">新用户欢迎积分包 + 新模型每日试用积分<span class="flag">需复核</span></p>
+        <p class="detail">2025-06-18 起注册的新用户有一次性的欢迎积分包（授予后 3 天到期、每人限一份）；新模型上线期可能提供每日免费试用积分，当日刷新、不累积。积分消耗参考：768p 6 秒 25 积分、1080p 6 秒 50 积分。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>欢迎包 3 天；每日试用额度当日清零</dd></div>
+          <div><dt>领取条件</dt><dd>注册海螺 AI 账号</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">第三方汇总（待官方复核） · 核实 2026-12-07</span>
+          <a href="https://hailuoai.com/" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="oneoff" data-platform="七牛云"
+               data-search="七牛云 ai 大模型广场 300 万 tokens 资源包（2 年） 创建第一个 api key 即激活 300 万 tokens 免费资源包，自领取起有效期 2 年；聚合 claude / gpt / deepseek / qwen / kimi / glm / minimax，openai 与 anthropic 双协议兼容。不是永久免费，也不按日重置。 tokens 聚合平台">
+        <div class="card-top">
+          <div class="titles">
+            <h3>七牛云</h3>
+            <p class="product">AI 大模型广场</p>
+          </div>
+          <span class="badge t-oneoff">新用户赠送</span>
+        </div>
+        <p class="benefit">300 万 tokens 资源包（2 年）</p>
+        <p class="detail">创建第一个 API Key 即激活 300 万 tokens 免费资源包，自领取起有效期 2 年；聚合 Claude / GPT / DeepSeek / Qwen / Kimi / GLM / MiniMax，OpenAI 与 Anthropic 双协议兼容。不是永久免费，也不按日重置。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>2 年</dd></div>
+          <div><dt>领取条件</dt><dd>七牛云账号实名 + 创建首个 API Key</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">第三方汇总 · 核实 2026-12-07</span>
+          <a href="https://www.qiniu.com/ai" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="oneoff" data-platform="京东云"
+               data-search="京东云 joybuilder 模型开发平台 每模型 50 万 tokens，总计 500 万+ 首次开通 ai 平台自动发放各模型新人额度，每个模型 50 万 tokens，总计超 500 万；支持 qwen3.7-max、deepseek-v4-pro、glm-5.2、kimi-k2.6 等，一个 api key 通用。另有 token plan 个人版（每日限量发售，次日 00:00 重置）。 tokens 新用户">
+        <div class="card-top">
+          <div class="titles">
+            <h3>京东云</h3>
+            <p class="product">JoyBuilder 模型开发平台</p>
+          </div>
+          <span class="badge t-oneoff">新用户赠送</span>
+        </div>
+        <p class="benefit">每模型 50 万 tokens，总计 500 万+</p>
+        <p class="detail">首次开通 AI 平台自动发放各模型新人额度，每个模型 50 万 tokens，总计超 500 万；支持 Qwen3.7-Max、DeepSeek-V4-Pro、GLM-5.2、Kimi-K2.6 等，一个 API Key 通用。另有 Token Plan 个人版（每日限量发售，次日 00:00 重置）。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>以控制台为准</dd></div>
+          <div><dt>领取条件</dt><dd>首次开通京东云 AI 平台 + 实名</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">第三方汇总 · 核实 2026-12-07</span>
+          <a href="https://docs.jdcloud.com/cn/jdaip/personal-package" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="oneoff" data-platform="华为云"
+               data-search="华为云 agentarts 智果 默认 200 万 tokens 免费额度 开通 agentarts 后平台默认提供 200 万 tokens 免费额度，无需额外配置，可用于模型调测与智能体试运行。额度用完或通过 api 调智能体，需开通 maas 模型服务并计费。 tokens 智能体">
+        <div class="card-top">
+          <div class="titles">
+            <h3>华为云</h3>
+            <p class="product">AgentArts 智果</p>
+          </div>
+          <span class="badge t-oneoff">新用户赠送</span>
+        </div>
+        <p class="benefit">默认 200 万 tokens 免费额度</p>
+        <p class="detail">开通 AgentArts 后平台默认提供 200 万 tokens 免费额度，无需额外配置，可用于模型调测与智能体试运行。额度用完或通过 API 调智能体，需开通 MaaS 模型服务并计费。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>以平台显示为准</dd></div>
+          <div><dt>领取条件</dt><dd>开通华为云 AgentArts 并实名</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方文档 · 核实 2026-12-07</span>
+          <a href="https://support.huaweicloud.com/lowcode-agentarts/agentarts_05_0186.html" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="oneoff" data-platform="天翼云"
+               data-search="天翼云 星辰 tokenhub 免费量包（每模型限领一次） 2026 年 11 月起上线「免费量包」替代原免费体验权益，同一模型限领一次，已开通免费体验的模型不可再领。此前新春活动曾一次性放送文本类模型 2500 万 tokens，这类大额活动随节点出现。 tokens 新用户">
+        <div class="card-top">
+          <div class="titles">
+            <h3>天翼云</h3>
+            <p class="product">星辰 TokenHub</p>
+          </div>
+          <span class="badge t-oneoff">新用户赠送</span>
+        </div>
+        <p class="benefit">免费量包（每模型限领一次）</p>
+        <p class="detail">2026 年 11 月起上线「免费量包」替代原免费体验权益，同一模型限领一次，已开通免费体验的模型不可再领。此前新春活动曾一次性放送文本类模型 2500 万 tokens，这类大额活动随节点出现。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>按量包规则</dd></div>
+          <div><dt>领取条件</dt><dd>天翼云账号 + 实名，进入息壤模型推理控制台领取</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方产品动态 · 核实 2026-12-07</span>
+          <a href="https://www.ctyun.cn/document/11061839/00000000" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="oneoff" data-platform="智谱 AI"
+               data-search="智谱 ai bigmodel 开放平台 新用户 2000 万 tokens 手机号注册后自动生成 api key，约 2000 万 tokens 的免费额度在额度中心到账，全程无需充值；旗舰 glm-5 系列为付费模型，需靠该额度抵扣。 tokens 新用户">
+        <div class="card-top">
+          <div class="titles">
+            <h3>智谱 AI</h3>
+            <p class="product">BigModel 开放平台</p>
+          </div>
+          <span class="badge t-oneoff">新用户赠送</span>
+        </div>
+        <p class="benefit">新用户 2000 万 tokens</p>
+        <p class="detail">手机号注册后自动生成 API Key，约 2000 万 tokens 的免费额度在额度中心到账，全程无需充值；旗舰 GLM-5 系列为付费模型，需靠该额度抵扣。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>以额度中心显示为准</dd></div>
+          <div><dt>领取条件</dt><dd>手机号注册 BigModel</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">第三方汇总 + 官方平台 · 核实 2026-12-07</span>
+          <a href="https://open.bigmodel.cn/" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="oneoff" data-platform="月之暗面 Kimi"
+               data-search="月之暗面 kimi kimi 开放平台 15 元代金券（3 个月） 国内手机号注册的新用户注册即赠 15 元代金券，完成实名认证后发放，自发放之日起 3 个月内有效，自动抵扣 api 调用消耗，无需手动激活。 代金券 新用户">
+        <div class="card-top">
+          <div class="titles">
+            <h3>月之暗面 Kimi</h3>
+            <p class="product">Kimi 开放平台</p>
+          </div>
+          <span class="badge t-oneoff">新用户赠送</span>
+        </div>
+        <p class="benefit">15 元代金券（3 个月）</p>
+        <p class="detail">国内手机号注册的新用户注册即赠 15 元代金券，完成实名认证后发放，自发放之日起 3 个月内有效，自动抵扣 API 调用消耗，无需手动激活。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>3 个月</dd></div>
+          <div><dt>领取条件</dt><dd>国内手机号注册 + 实名认证</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方帮助中心 · 核实 2026-12-07</span>
+          <a href="https://www.kimi.com/zh-cn/help/kimi-api/api-free-trial" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="oneoff" data-platform="火山引擎"
+               data-search="火山引擎 火山方舟（豆包） 每个模型 50 万 tokens「安心体验」 首次开通「语言模型」后，每个模型立享 50 万免费 tokens，按模型逐个发放。「安心体验模式」保障新用户不产生费用。最大的坑：注册后必须去控制台手动开通模型，否则 api 直接调不通。 tokens 新用户">
+        <div class="card-top">
+          <div class="titles">
+            <h3>火山引擎</h3>
+            <p class="product">火山方舟（豆包）</p>
+          </div>
+          <span class="badge t-oneoff">新用户赠送</span>
+        </div>
+        <p class="benefit">每个模型 50 万 tokens「安心体验」</p>
+        <p class="detail">首次开通「语言模型」后，每个模型立享 50 万免费 tokens，按模型逐个发放。「安心体验模式」保障新用户不产生费用。最大的坑：注册后必须去控制台手动开通模型，否则 API 直接调不通。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>长期有效，用完即止</dd></div>
+          <div><dt>领取条件</dt><dd>首次开通语言模型，并在控制台手动开通具体模型</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方平台 · 核实 2026-12-07</span>
+          <a href="https://ai.volcengine.com/" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="oneoff" data-platform="百度智能云"
+               data-search="百度智能云 千帆 modelbuilder 新用户 17 个模型免费额度 首次开通千帆自动发放，覆盖 17 个模型、赠送 100 万 tokens，有效期 3 个月，需实名。注意两种口径冲突：聚合站有「17 个模型共用 100 万」与「每模型各 100 万」两种说法，领取前以控制台实际显示为准。 tokens 新用户">
+        <div class="card-top">
+          <div class="titles">
+            <h3>百度智能云</h3>
+            <p class="product">千帆 ModelBuilder</p>
+          </div>
+          <span class="badge t-oneoff">新用户赠送</span>
+        </div>
+        <p class="benefit">新用户 17 个模型免费额度<span class="flag">需复核</span></p>
+        <p class="detail">首次开通千帆自动发放，覆盖 17 个模型、赠送 100 万 tokens，有效期 3 个月，需实名。注意两种口径冲突：聚合站有「17 个模型共用 100 万」与「每模型各 100 万」两种说法，领取前以控制台实际显示为准。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>3 个月</dd></div>
+          <div><dt>领取条件</dt><dd>首次开通千帆 + 实名认证</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">第三方汇总（口径冲突） · 核实 2026-12-07</span>
+          <a href="https://cloud.baidu.com/product/qianfan.html" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="oneoff" data-platform="硅基流动"
+               data-search="硅基流动 siliconflow 新用户 2000 万 tokens（约 14 元） 注册送约 2000 万 tokens 等值额度（约 14 元），实名认证后再领 16 元代金券；聚合 deepseek、qwen、glm、kimi 等 50+ 开源模型，一个 key 全调，openai 兼容，国内延迟低。 tokens 聚合平台 新用户">
+        <div class="card-top">
+          <div class="titles">
+            <h3>硅基流动</h3>
+            <p class="product">SiliconFlow</p>
+          </div>
+          <span class="badge t-oneoff">新用户赠送</span>
+        </div>
+        <p class="benefit">新用户 2000 万 tokens（约 14 元）</p>
+        <p class="detail">注册送约 2000 万 tokens 等值额度（约 14 元），实名认证后再领 16 元代金券；聚合 DeepSeek、Qwen、GLM、Kimi 等 50+ 开源模型，一个 Key 全调，OpenAI 兼容，国内延迟低。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>以账户显示为准</dd></div>
+          <div><dt>领取条件</dt><dd>注册 + 实名认证</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">第三方汇总 · 核实 2026-12-07</span>
+          <a href="https://siliconflow.cn/pricing" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="oneoff" data-platform="腾讯云"
+               data-search="腾讯云 混元大模型 100 万 tokens 通用资源包（1 年） 首次开通后发放一次性免费资源包，计费时优先扣减；hunyuan-a13b 等模型共享消耗，资源包有效期 1 年。另有 embedding 100 万 tokens。 tokens 新用户">
+        <div class="card-top">
+          <div class="titles">
+            <h3>腾讯云</h3>
+            <p class="product">混元大模型</p>
+          </div>
+          <span class="badge t-oneoff">新用户赠送</span>
+        </div>
+        <p class="benefit">100 万 tokens 通用资源包（1 年）</p>
+        <p class="detail">首次开通后发放一次性免费资源包，计费时优先扣减；Hunyuan-a13b 等模型共享消耗，资源包有效期 1 年。另有 Embedding 100 万 tokens。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>1 年</dd></div>
+          <div><dt>领取条件</dt><dd>首次开通混元生文服务</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方文档 · 核实 2026-12-07</span>
+          <a href="https://cloud.tencent.com/document/product/1729/97731" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="oneoff" data-platform="阿里云"
+               data-search="阿里云 百炼 model studio 每模型 100 万 tokens，合计 7000 万+ 首次开通自动发放，70+ 款主流模型各 100 万 tokens（输入输出共用），多模型累加超 7000 万。有效期 90 天，从开通、模型发布或申请通过之日起算（取较晚者）。仅华北2（北京）地域模型享有；需实名；同一实名主体重新注册不能重领；到期不补发。可开启「免费额度用完即停」避免转按量计费。 tokens 新用户 openai兼容">
+        <div class="card-top">
+          <div class="titles">
+            <h3>阿里云</h3>
+            <p class="product">百炼 Model Studio</p>
+          </div>
+          <span class="badge t-oneoff">新用户赠送</span>
+        </div>
+        <p class="benefit">每模型 100 万 tokens，合计 7000 万+</p>
+        <p class="detail">首次开通自动发放，70+ 款主流模型各 100 万 tokens（输入输出共用），多模型累加超 7000 万。有效期 90 天，从开通、模型发布或申请通过之日起算（取较晚者）。仅华北2（北京）地域模型享有；需实名；同一实名主体重新注册不能重领；到期不补发。可开启「免费额度用完即停」避免转按量计费。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>90 天</dd></div>
+          <div><dt>领取条件</dt><dd>首次开通百炼 + 实名认证，仅华北2（北京）</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方文档 · 核实 2026-12-07</span>
+          <a href="https://help.aliyun.com/zh/model-studio/new-free-quota" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="forever" data-platform="智谱 AI"
+               data-search="智谱 ai bigmodel 开放平台 flash 系列模型零费率 glm-4-flash、glm-4.7-flash、glm-4.5-flash、glm-4v-flash、glm-4.6v-flash 以及 cogview-3-flash（文生图）、cogvideox-flash（文生视频）官方定价即为 0 元，长期开放，限制体现为并发与速率（约 3 次/秒）。注意区分 glm-4.7 flashx（付费）与 glm-4.7-flash（免费）。 永久免费 api openai兼容">
+        <div class="card-top">
+          <div class="titles">
+            <h3>智谱 AI</h3>
+            <p class="product">BigModel 开放平台</p>
+          </div>
+          <span class="badge t-forever">永久免费</span>
+        </div>
+        <p class="benefit">Flash 系列模型零费率</p>
+        <p class="detail">GLM-4-Flash、GLM-4.7-Flash、GLM-4.5-Flash、GLM-4V-Flash、GLM-4.6V-Flash 以及 CogView-3-Flash（文生图）、CogVideoX-Flash（文生视频）官方定价即为 0 元，长期开放，限制体现为并发与速率（约 3 次/秒）。注意区分 GLM-4.7 FlashX（付费）与 GLM-4.7-Flash（免费）。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>长期</dd></div>
+          <div><dt>领取条件</dt><dd>注册并实名，获取 API Key</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方文档 · 核实 2026-12-07</span>
+          <a href="https://open.bigmodel.cn/pricing" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="forever" data-platform="百度智能云"
+               data-search="百度智能云 千帆 modelbuilder ernie-speed / lite / tiny 按量价格 0 元 三款轻量模型官方按量调用价格为 0，永久有效，qps 约 50，需实名认证。适合分类、抽取、低延迟场景。 永久免费 api">
+        <div class="card-top">
+          <div class="titles">
+            <h3>百度智能云</h3>
+            <p class="product">千帆 ModelBuilder</p>
+          </div>
+          <span class="badge t-forever">永久免费</span>
+        </div>
+        <p class="benefit">ERNIE-Speed / Lite / Tiny 按量价格 0 元</p>
+        <p class="detail">三款轻量模型官方按量调用价格为 0，永久有效，QPS 约 50，需实名认证。适合分类、抽取、低延迟场景。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>长期</dd></div>
+          <div><dt>领取条件</dt><dd>实名认证后直接调用</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">第三方核实 · 核实 2026-12-07</span>
+          <a href="https://cloud.baidu.com/product/qianfan.html" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="forever" data-platform="硅基流动"
+               data-search="硅基流动 siliconflow 工具类 0 元模型 长期标价 0 的只剩 embedding / 语音 / ocr / 翻译 / 生图类模型。「9b 以下对话模型永久免费」政策已取消，不要按旧攻略接对话模型。以官方 pricing 页当日显示为准。 永久免费 工具模型">
+        <div class="card-top">
+          <div class="titles">
+            <h3>硅基流动</h3>
+            <p class="product">SiliconFlow</p>
+          </div>
+          <span class="badge t-forever">永久免费</span>
+        </div>
+        <p class="benefit">工具类 0 元模型<span class="flag">需复核</span></p>
+        <p class="detail">长期标价 0 的只剩 embedding / 语音 / OCR / 翻译 / 生图类模型。「9B 以下对话模型永久免费」政策已取消，不要按旧攻略接对话模型。以官方 pricing 页当日显示为准。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>长期（政策可调整）</dd></div>
+          <div><dt>领取条件</dt><dd>注册后直接调用标价 0 的模型</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">第三方核实 · 核实 2026-12-07</span>
+          <a href="https://siliconflow.cn/pricing" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="forever" data-platform="科大讯飞"
+               data-search="科大讯飞 星火大模型 spark lite 永久免费不限量 spark lite 永久免费、不限 token 量，实际受 qps=2 限速；中文教育、办公自动化场景表现较好。 永久免费 api">
+        <div class="card-top">
+          <div class="titles">
+            <h3>科大讯飞</h3>
+            <p class="product">星火大模型</p>
+          </div>
+          <span class="badge t-forever">永久免费</span>
+        </div>
+        <p class="benefit">Spark Lite 永久免费不限量</p>
+        <p class="detail">Spark Lite 永久免费、不限 token 量，实际受 QPS=2 限速；中文教育、办公自动化场景表现较好。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>长期</dd></div>
+          <div><dt>领取条件</dt><dd>注册讯飞开放平台并创建应用</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方平台 + 第三方核实 · 核实 2026-12-07</span>
+          <a href="https://xinghuo.xfyun.cn/sparkapi" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="forever" data-platform="腾讯云"
+               data-search="腾讯云 混元大模型 hunyuan-lite 永久免费 混元-lite 模型永久免费、不限量，支持长上下文，适合长文档摘要、分类等轻量任务。深度绑定微信 / 企业微信 / 腾讯会议生态。hy 2.0 系列已暂停免费额度。 永久免费 api">
+        <div class="card-top">
+          <div class="titles">
+            <h3>腾讯云</h3>
+            <p class="product">混元大模型</p>
+          </div>
+          <span class="badge t-forever">永久免费</span>
+        </div>
+        <p class="benefit">Hunyuan-Lite 永久免费</p>
+        <p class="detail">混元-Lite 模型永久免费、不限量，支持长上下文，适合长文档摘要、分类等轻量任务。深度绑定微信 / 企业微信 / 腾讯会议生态。HY 2.0 系列已暂停免费额度。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>长期</dd></div>
+          <div><dt>领取条件</dt><dd>开通腾讯混元大模型服务</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方文档 · 核实 2026-12-07</span>
+          <a href="https://cloud.tencent.com/document/product/1729/97731" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="promo" data-platform="科大讯飞"
+               data-search="科大讯飞 星火大模型 spark x2.5 / x2.6 限时免费 官网模型价格页对 spark x2.6（293b-a30b moe、1m 上下文）与 x2.5 标注「限时免费」，精调也标注限时免费。属于活动价，随时可能恢复计费，以官网当日标注为准。 限时活动 旗舰模型">
+        <div class="card-top">
+          <div class="titles">
+            <h3>科大讯飞</h3>
+            <p class="product">星火大模型</p>
+          </div>
+          <span class="badge t-promo">限时活动</span>
+        </div>
+        <p class="benefit">Spark X2.5 / X2.6 限时免费</p>
+        <p class="detail">官网模型价格页对 Spark X2.6（293B-A30B MoE、1M 上下文）与 X2.5 标注「限时免费」，精调也标注限时免费。属于活动价，随时可能恢复计费，以官网当日标注为准。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>限时，以官网为准</dd></div>
+          <div><dt>领取条件</dt><dd>注册讯飞开放平台并创建应用</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方平台 · 核实 2026-12-07</span>
+          <a href="https://xinghuo.xfyun.cn/sparkapi" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="promo" data-platform="阿里云"
+               data-search="阿里云 百炼 model studio 大促期叠加额度（如双 11「7000 万 / 1 亿+」口径） 双 11 等节点会宣传「7000 万 tokens」或「1 亿+ tokens」的免费额度包，本质是新用户额度 + 活动额度的叠加口径。另注意：用 sk-sp 开头的专属密钥调用不消耗免费额度，想用免费额度需用通用密钥。活动随节点变化，以百炼控制台当日显示为准。 tokens 限时活动">
+        <div class="card-top">
+          <div class="titles">
+            <h3>阿里云</h3>
+            <p class="product">百炼 Model Studio</p>
+          </div>
+          <span class="badge t-promo">限时活动</span>
+        </div>
+        <p class="benefit">大促期叠加额度（如双 11「7000 万 / 1 亿+」口径）<span class="flag">需复核</span></p>
+        <p class="detail">双 11 等节点会宣传「7000 万 Tokens」或「1 亿+ Tokens」的免费额度包，本质是新用户额度 + 活动额度的叠加口径。另注意：用 sk-sp 开头的专属密钥调用不消耗免费额度，想用免费额度需用通用密钥。活动随节点变化，以百炼控制台当日显示为准。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>按活动规则，通常 90 天</dd></div>
+          <div><dt>领取条件</dt><dd>活动期内开通百炼并实名</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">第三方汇总（活动已过期风险） · 核实 2026-12-07</span>
+          <a href="https://developer.aliyun.com/article/1788699" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="trial" data-platform="智谱 AI"
+               data-search="智谱 ai zcode（z.ai） 免费 start plan：800 万 tokens/天 免费 start plan 持续 5 天，期间 glm-5.4 每日 300 万 tokens、glm-5.3-flash 每日 500 万 tokens。注意这只是 5 天试用，不是长期每日额度；具体额度以登录后 start plan 页面为准。 coding tokens 试用">
+        <div class="card-top">
+          <div class="titles">
+            <h3>智谱 AI</h3>
+            <p class="product">ZCode（z.ai）</p>
+          </div>
+          <span class="badge t-trial">限时试用</span>
+        </div>
+        <p class="benefit">免费 Start Plan：800 万 tokens/天</p>
+        <p class="detail">免费 Start Plan 持续 5 天，期间 GLM-5.4 每日 300 万 tokens、GLM-5.3-Flash 每日 500 万 tokens。注意这只是 5 天试用，不是长期每日额度；具体额度以登录后 Start Plan 页面为准。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>5 天（试用）</dd></div>
+          <div><dt>领取条件</dt><dd>注册 z.ai 账号并在 ZCode 中选择 Start Plan</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方文档 · 核实 2026-12-07</span>
+          <a href="https://zcode.z.ai/en/docs/configuration" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="trial" data-platform="智谱 AI"
+               data-search="智谱 ai glm coding plan 2000 体验积分（7 天） 每张体验卡含 2000 体验积分，领取后立即生效，有效期至领取日后第 7 天，未使用到期自动失效。仅限从未订阅过 glm coding plan 的用户，每人限领一次；只能用于 coding plan 支持的工具和模型，不可用于标准 api 调用。 积分 coding 试用">
+        <div class="card-top">
+          <div class="titles">
+            <h3>智谱 AI</h3>
+            <p class="product">GLM Coding Plan</p>
+          </div>
+          <span class="badge t-trial">限时试用</span>
+        </div>
+        <p class="benefit">2000 体验积分（7 天）</p>
+        <p class="detail">每张体验卡含 2000 体验积分，领取后立即生效，有效期至领取日后第 7 天，未使用到期自动失效。仅限从未订阅过 GLM Coding Plan 的用户，每人限领一次；只能用于 Coding Plan 支持的工具和模型，不可用于标准 API 调用。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>7 天</dd></div>
+          <div><dt>领取条件</dt><dd>从未订阅过 GLM Coding Plan 的新用户，限领一次</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方活动页 · 核实 2026-12-07</span>
+          <a href="https://open.bigmodel.cn/activity/trial-card/UV8RZR3DMH" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-type="trial" data-platform="阶跃星辰"
+               data-search="阶跃星辰 阶跃 ai 注册 160 积分，7 天全功能体验 新注册用户从注册完成起三日内连续登录，共计获得 160 积分，可享 7 个完整自然日的全功能体验（含 stepclaw 云端 / 桌面端部署）。此前的 step plan「新用户 15 天 mini 免费体验」活动已于 2026-07-18 截止，勿按旧攻略操作。 积分 试用 coding">
+        <div class="card-top">
+          <div class="titles">
+            <h3>阶跃星辰</h3>
+            <p class="product">阶跃 AI</p>
+          </div>
+          <span class="badge t-trial">限时试用</span>
+        </div>
+        <p class="benefit">注册 160 积分，7 天全功能体验</p>
+        <p class="detail">新注册用户从注册完成起三日内连续登录，共计获得 160 积分，可享 7 个完整自然日的全功能体验（含 StepClaw 云端 / 桌面端部署）。此前的 Step Plan「新用户 15 天 Mini 免费体验」活动已于 2026-07-18 截止，勿按旧攻略操作。</p>
+        <dl class="meta">
+          <div><dt>有效期</dt><dd>7 天</dd></div>
+          <div><dt>领取条件</dt><dd>新注册 + 三日内连续登录</dd></div>
+        </dl>
+        <div class="card-bottom">
+          <span class="verified">官方页面 · 核实 2026-12-07</span>
+          <a href="https://www.stepfun.com/subscription/membership-benefits-explanation" target="_blank" rel="noopener">官方来源 →</a>
+        </div>
+      </article></main>
+  <div class="empty" id="empty">没有匹配的条目，换个关键词试试。</div>
+
+  
+    <section class="panel review">
+      <h2>待复核条目 <span class="count">5</span></h2>
+      <p class="panel-note">以下条目来自第三方汇总或存在口径冲突，建议点开官方页面确认后再长期依赖。</p>
+      <ul><li><b>MiniMax（稀宇科技）</b> · 海螺 AI — 新用户欢迎积分包 + 新模型每日试用积分 <a href="https://hailuoai.com/" target="_blank" rel="noopener">核实</a></li><li><b>阿里云</b> · 百炼 Model Studio — 大促期叠加额度（如双 11「7000 万 / 1 亿+」口径） <a href="https://developer.aliyun.com/article/1788699" target="_blank" rel="noopener">核实</a></li><li><b>硅基流动</b> · SiliconFlow — 工具类 0 元模型 <a href="https://siliconflow.cn/pricing" target="_blank" rel="noopener">核实</a></li><li><b>百度智能云</b> · 千帆 ModelBuilder — 新用户 17 个模型免费额度 <a href="https://cloud.baidu.com/product/qianfan.html" target="_blank" rel="noopener">核实</a></li><li><b>DeepSeek</b> · DeepSeek 开放平台 — 新用户 300 万 tokens（30 天） <a href="https://platform.deepseek.com/" target="_blank" rel="noopener">核实</a></li></ul>
+    </section>
+
+  <section class="panel">
+    <h2>每天怎么更新</h2>
+    <p class="panel-note">这个页面由 GitHub Actions 每天自动更新并发布到 GitHub Pages。数据全部来自仓库里的 <code>data/deals.json</code>，不依赖数据库。</p>
+    <div class="how">
+      <div class="how-item">
+        <h3>① 官方源巡检</h3>
+        <p>每天北京时间 09:00 自动抓取各平台官方页面，与上次快照比对；有变化的源会写进“巡检日志”，对应条目进入复核提醒。</p>
+        <pre>python scripts/check.py</pre>
+      </div>
+      <div class="how-item">
+        <h3>② AI 检索整理</h3>
+        <p>模型通过搜索与抓取官方页面，发现新的免费活动或已有权益变化，新条目会标记「需复核」，不会未经核实就改动旧数据。</p>
+        <pre>python scripts/ai_update.py</pre>
+      </div>
+      <div class="how-item">
+        <h3>③ 重建并发布</h3>
+        <p>重新生成页面并提交数据变更，自动部署到 GitHub Pages。也可在仓库 Actions 页手动点 Run workflow 立即跑一次。</p>
+        <pre>python scripts/build.py</pre>
+      </div>
+    </div>
+  </section>
+
+  
+    <section class="panel">
+      <h2>巡检日志</h2>
+      <p class="panel-note">由 <code>scripts/check.py</code> 自动写入，记录每日源页面变化与抓取失败情况。</p>
+      <details><summary>2026-12-30.md</summary><pre># 巡检报告 2026-12-30 02:30
+
+- 巡检源：20　成功：19　失败：1　有变更：0
+
+## 抓取失败的源
+
+- 商汤小浣熊：HTTPError: HTTP Error 403: Forbidden　https://xiaohuanxiong.com/pricing
+
+## 静态抓取内容过少（前端渲染，需人工打开）
+
+- 智谱 AI：https://open.bigmodel.cn/pricing
+- 魔搭 ModelScope：https://www.modelscope.cn/headlines/article/1409
+- 腾讯混元：https://cloud.tencent.com/document/product/1729/97731
+- 讯飞星火：https://xinghuo.xfyun.cn/sparkapi
+- DeepSeek：https://platform.deepseek.com/
+</pre></details><details><summary>2026-12-07.md</summary><pre># 巡检报告 2026-12-07 10:23
+
+- 巡检源：20　成功：20　失败：0　有变更：0
+
+## 静态抓取内容过少（前端渲染，需人工打开）
+
+- 智谱 AI：https://open.bigmodel.cn/pricing
+- 魔搭 ModelScope：https://www.modelscope.cn/headlines/article/1409
+- 腾讯混元：https://cloud.tencent.com/document/product/1729/97731
+- 讯飞星火：https://xinghuo.xfyun.cn/sparkapi
+- DeepSeek：https://platform.deepseek.com/
+- 华为云：https://support.huaweicloud.com/lowcode-agentarts/agentarts_05_0186.html
+
+全部源均无变化。
+</pre></details>
+    </section>
+
+  <footer>
+    <p>免费政策变动频繁。每条均标注核实日期与来源；source 为「第三方汇总」的条目建议以官方页面为准。</p>
+    <p>判定口径：<b>永久免费</b>指官方定价为 0；<b>每日刷新</b>指按天给配额、0 点重置；<b>新用户赠送</b>指注册送一次性额度、有到期日；<b>限时活动 / 试用</b>随时可能结束。免费层普遍限流，不适合生产高并发场景。</p>
+  </footer>
+</div>
+
+<script>
+const DATA = [{"id": "minimax-code-checkin", "platform": "MiniMax（稀宇科技）", "product": "MiniMax Code", "type": "signin", "benefit": "每日签到 400 积分", "detail": "连续签到第 4 天、第 7 天单日奖励加码至 1000 积分；完成一周签到累计约 4000 积分。积分可累计使用，自到账起 30 天内有效。", "validity": "长期，每日刷新", "condition": "登录 MiniMax Code 完成每日签到", "url": "https://agent.minimaxi.com/docs/code/account/usage", "source": "官方文档", "verified_at": "2026-12-07", "needs_review": false, "tags": ["积分", "签到", "Coding"]}, {"id": "minimax-hailuo-new", "platform": "MiniMax（稀宇科技）", "product": "海螺 AI", "type": "oneoff", "benefit": "新用户欢迎积分包 + 新模型每日试用积分", "detail": "2025-06-18 起注册的新用户有一次性的欢迎积分包（授予后 3 天到期、每人限一份）；新模型上线期可能提供每日免费试用积分，当日刷新、不累积。积分消耗参考：768p 6 秒 25 积分、1080p 6 秒 50 积分。", "validity": "欢迎包 3 天；每日试用额度当日清零", "condition": "注册海螺 AI 账号", "url": "https://hailuoai.com/", "source": "第三方汇总（待官方复核）", "verified_at": "2026-12-07", "needs_review": true, "tags": ["积分", "多模态", "视频"]}, {"id": "zcode-start-plan", "platform": "智谱 AI", "product": "ZCode（z.ai）", "type": "trial", "benefit": "免费 Start Plan：800 万 tokens/天", "detail": "免费 Start Plan 持续 5 天，期间 GLM-5.4 每日 300 万 tokens、GLM-5.3-Flash 每日 500 万 tokens。注意这只是 5 天试用，不是长期每日额度；具体额度以登录后 Start Plan 页面为准。", "validity": "5 天（试用）", "condition": "注册 z.ai 账号并在 ZCode 中选择 Start Plan", "url": "https://zcode.z.ai/en/docs/configuration", "source": "官方文档", "verified_at": "2026-12-07", "needs_review": false, "tags": ["Coding", "tokens", "试用"]}, {"id": "zhipu-coding-trial-card", "platform": "智谱 AI", "product": "GLM Coding Plan", "type": "trial", "benefit": "2000 体验积分（7 天）", "detail": "每张体验卡含 2000 体验积分，领取后立即生效，有效期至领取日后第 7 天，未使用到期自动失效。仅限从未订阅过 GLM Coding Plan 的用户，每人限领一次；只能用于 Coding Plan 支持的工具和模型，不可用于标准 API 调用。", "validity": "7 天", "condition": "从未订阅过 GLM Coding Plan 的新用户，限领一次", "url": "https://open.bigmodel.cn/activity/trial-card/UV8RZR3DMH", "source": "官方活动页", "verified_at": "2026-12-07", "needs_review": false, "tags": ["积分", "Coding", "试用"]}, {"id": "zhipu-free-models", "platform": "智谱 AI", "product": "BigModel 开放平台", "type": "forever", "benefit": "Flash 系列模型零费率", "detail": "GLM-4-Flash、GLM-4.7-Flash、GLM-4.5-Flash、GLM-4V-Flash、GLM-4.6V-Flash 以及 CogView-3-Flash（文生图）、CogVideoX-Flash（文生视频）官方定价即为 0 元，长期开放，限制体现为并发与速率（约 3 次/秒）。注意区分 GLM-4.7 FlashX（付费）与 GLM-4.7-Flash（免费）。", "validity": "长期", "condition": "注册并实名，获取 API Key", "url": "https://open.bigmodel.cn/pricing", "source": "官方文档", "verified_at": "2026-12-07", "needs_review": false, "tags": ["永久免费", "API", "OpenAI兼容"]}, {"id": "zhipu-new-user", "platform": "智谱 AI", "product": "BigModel 开放平台", "type": "oneoff", "benefit": "新用户 2000 万 tokens", "detail": "手机号注册后自动生成 API Key，约 2000 万 tokens 的免费额度在额度中心到账，全程无需充值；旗舰 GLM-5 系列为付费模型，需靠该额度抵扣。", "validity": "以额度中心显示为准", "condition": "手机号注册 BigModel", "url": "https://open.bigmodel.cn/", "source": "第三方汇总 + 官方平台", "verified_at": "2026-12-07", "needs_review": false, "tags": ["tokens", "新用户"]}, {"id": "aliyun-bailian-new", "platform": "阿里云", "product": "百炼 Model Studio", "type": "oneoff", "benefit": "每模型 100 万 tokens，合计 7000 万+", "detail": "首次开通自动发放，70+ 款主流模型各 100 万 tokens（输入输出共用），多模型累加超 7000 万。有效期 90 天，从开通、模型发布或申请通过之日起算（取较晚者）。仅华北2（北京）地域模型享有；需实名；同一实名主体重新注册不能重领；到期不补发。可开启「免费额度用完即停」避免转按量计费。", "validity": "90 天", "condition": "首次开通百炼 + 实名认证，仅华北2（北京）", "url": "https://help.aliyun.com/zh/model-studio/new-free-quota", "source": "官方文档", "verified_at": "2026-12-07", "needs_review": false, "tags": ["tokens", "新用户", "OpenAI兼容"]}, {"id": "aliyun-bailian-promo", "platform": "阿里云", "product": "百炼 Model Studio", "type": "promo", "benefit": "大促期叠加额度（如双 11「7000 万 / 1 亿+」口径）", "detail": "双 11 等节点会宣传「7000 万 Tokens」或「1 亿+ Tokens」的免费额度包，本质是新用户额度 + 活动额度的叠加口径。另注意：用 sk-sp 开头的专属密钥调用不消耗免费额度，想用免费额度需用通用密钥。活动随节点变化，以百炼控制台当日显示为准。", "validity": "按活动规则，通常 90 天", "condition": "活动期内开通百炼并实名", "url": "https://developer.aliyun.com/article/1788699", "source": "第三方汇总（活动已过期风险）", "verified_at": "2026-12-07", "needs_review": true, "tags": ["tokens", "限时活动"]}, {"id": "volcengine-daily", "platform": "火山引擎", "product": "火山方舟（豆包）", "type": "daily", "benefit": "每日最高 200 万 tokens", "detail": "协作奖励计划每日自动刷新，最高 200 万 tokens（企业 500 万），用不完不累积。覆盖豆包系列、DeepSeek-V3.2、Kimi-K2 等主流模型。单日额度在国内平台中最大。", "validity": "长期，每日刷新", "condition": "注册火山引擎并加入协作奖励计划，控制台手动开通模型", "url": "https://www.volcengine.com/docs/82379/1159200", "source": "官方文档 + 第三方核实", "verified_at": "2026-12-07", "needs_review": false, "tags": ["tokens", "每日刷新", "豆包"]}, {"id": "volcengine-new-model", "platform": "火山引擎", "product": "火山方舟（豆包）", "type": "oneoff", "benefit": "每个模型 50 万 tokens「安心体验」", "detail": "首次开通「语言模型」后，每个模型立享 50 万免费 tokens，按模型逐个发放。「安心体验模式」保障新用户不产生费用。最大的坑：注册后必须去控制台手动开通模型，否则 API 直接调不通。", "validity": "长期有效，用完即止", "condition": "首次开通语言模型，并在控制台手动开通具体模型", "url": "https://ai.volcengine.com/", "source": "官方平台", "verified_at": "2026-12-07", "needs_review": false, "tags": ["tokens", "新用户"]}, {"id": "siliconflow-new", "platform": "硅基流动", "product": "SiliconFlow", "type": "oneoff", "benefit": "新用户 2000 万 tokens（约 14 元）", "detail": "注册送约 2000 万 tokens 等值额度（约 14 元），实名认证后再领 16 元代金券；聚合 DeepSeek、Qwen、GLM、Kimi 等 50+ 开源模型，一个 Key 全调，OpenAI 兼容，国内延迟低。", "validity": "以账户显示为准", "condition": "注册 + 实名认证", "url": "https://siliconflow.cn/pricing", "source": "第三方汇总", "verified_at": "2026-12-07", "needs_review": false, "tags": ["tokens", "聚合平台", "新用户"]}, {"id": "siliconflow-free-models", "platform": "硅基流动", "product": "SiliconFlow", "type": "forever", "benefit": "工具类 0 元模型", "detail": "长期标价 0 的只剩 embedding / 语音 / OCR / 翻译 / 生图类模型。「9B 以下对话模型永久免费」政策已取消，不要按旧攻略接对话模型。以官方 pricing 页当日显示为准。", "validity": "长期（政策可调整）", "condition": "注册后直接调用标价 0 的模型", "url": "https://siliconflow.cn/pricing", "source": "第三方核实", "verified_at": "2026-12-07", "needs_review": true, "tags": ["永久免费", "工具模型"]}, {"id": "modelscope-daily", "platform": "魔搭 ModelScope", "product": "ModelScope 推理 API", "type": "daily", "benefit": "每日 2000 次调用 + 每日 200 魔粒", "detail": "每账号 2000 次/天，北京时间 0 点重置、不跨日累计；热门单模型常见另有 ≤500 次/天的上限，超额返回 429。每日登录领 200 魔粒，绑定已实名阿里云再加 50，魔粒发放后 24 小时内有效；API 调用每次约 0.5 / 1 / 2 魔粒。需绑定已实名阿里云账号，使用 ms- 开头的 Access Token。官方明确不适用于高并发 / SLA 场景。", "validity": "长期，每日刷新", "condition": "注册魔搭 + 绑定已实名阿里云账号 + 验证邮箱", "url": "https://www.modelscope.cn/headlines/article/1409", "source": "官方公告 + 第三方核实", "verified_at": "2026-12-07", "needs_review": false, "tags": ["每日刷新", "魔粒", "开源模型"]}, {"id": "tencent-hunyuan-lite", "platform": "腾讯云", "product": "混元大模型", "type": "forever", "benefit": "Hunyuan-Lite 永久免费", "detail": "混元-Lite 模型永久免费、不限量，支持长上下文，适合长文档摘要、分类等轻量任务。深度绑定微信 / 企业微信 / 腾讯会议生态。HY 2.0 系列已暂停免费额度。", "validity": "长期", "condition": "开通腾讯混元大模型服务", "url": "https://cloud.tencent.com/document/product/1729/97731", "source": "官方文档", "verified_at": "2026-12-07", "needs_review": false, "tags": ["永久免费", "API"]}, {"id": "tencent-hunyuan-new", "platform": "腾讯云", "product": "混元大模型", "type": "oneoff", "benefit": "100 万 tokens 通用资源包（1 年）", "detail": "首次开通后发放一次性免费资源包，计费时优先扣减；Hunyuan-a13b 等模型共享消耗，资源包有效期 1 年。另有 Embedding 100 万 tokens。", "validity": "1 年", "condition": "首次开通混元生文服务", "url": "https://cloud.tencent.com/document/product/1729/97731", "source": "官方文档", "verified_at": "2026-12-07", "needs_review": false, "tags": ["tokens", "新用户"]}, {"id": "baidu-qianfan-new", "platform": "百度智能云", "product": "千帆 ModelBuilder", "type": "oneoff", "benefit": "新用户 17 个模型免费额度", "detail": "首次开通千帆自动发放，覆盖 17 个模型、赠送 100 万 tokens，有效期 3 个月，需实名。注意两种口径冲突：聚合站有「17 个模型共用 100 万」与「每模型各 100 万」两种说法，领取前以控制台实际显示为准。", "validity": "3 个月", "condition": "首次开通千帆 + 实名认证", "url": "https://cloud.baidu.com/product/qianfan.html", "source": "第三方汇总（口径冲突）", "verified_at": "2026-12-07", "needs_review": true, "tags": ["tokens", "新用户"]}, {"id": "baidu-ernie-free", "platform": "百度智能云", "product": "千帆 ModelBuilder", "type": "forever", "benefit": "ERNIE-Speed / Lite / Tiny 按量价格 0 元", "detail": "三款轻量模型官方按量调用价格为 0，永久有效，QPS 约 50，需实名认证。适合分类、抽取、低延迟场景。", "validity": "长期", "condition": "实名认证后直接调用", "url": "https://cloud.baidu.com/product/qianfan.html", "source": "第三方核实", "verified_at": "2026-12-07", "needs_review": false, "tags": ["永久免费", "API"]}, {"id": "xfyun-spark-lite", "platform": "科大讯飞", "product": "星火大模型", "type": "forever", "benefit": "Spark Lite 永久免费不限量", "detail": "Spark Lite 永久免费、不限 token 量，实际受 QPS=2 限速；中文教育、办公自动化场景表现较好。", "validity": "长期", "condition": "注册讯飞开放平台并创建应用", "url": "https://xinghuo.xfyun.cn/sparkapi", "source": "官方平台 + 第三方核实", "verified_at": "2026-12-07", "needs_review": false, "tags": ["永久免费", "API"]}, {"id": "xfyun-spark-promo", "platform": "科大讯飞", "product": "星火大模型", "type": "promo", "benefit": "Spark X2.5 / X2.6 限时免费", "detail": "官网模型价格页对 Spark X2.6（293B-A30B MoE、1M 上下文）与 X2.5 标注「限时免费」，精调也标注限时免费。属于活动价，随时可能恢复计费，以官网当日标注为准。", "validity": "限时，以官网为准", "condition": "注册讯飞开放平台并创建应用", "url": "https://xinghuo.xfyun.cn/sparkapi", "source": "官方平台", "verified_at": "2026-12-07", "needs_review": false, "tags": ["限时活动", "旗舰模型"]}, {"id": "deepseek-new", "platform": "DeepSeek", "product": "DeepSeek 开放平台", "type": "oneoff", "benefit": "新用户 300 万 tokens（30 天）", "detail": "新用户赠送约 300 万 tokens，30 天有效（年初为 500 万，已缩水）。定价本身极低，编程与推理能力强。该数字来自第三方汇总，注册后以控制台显示为准。", "validity": "30 天", "condition": "新用户注册", "url": "https://platform.deepseek.com/", "source": "第三方汇总（待官方复核）", "verified_at": "2026-12-07", "needs_review": true, "tags": ["tokens", "新用户"]}, {"id": "jdcloud-joybuilder", "platform": "京东云", "product": "JoyBuilder 模型开发平台", "type": "oneoff", "benefit": "每模型 50 万 tokens，总计 500 万+", "detail": "首次开通 AI 平台自动发放各模型新人额度，每个模型 50 万 tokens，总计超 500 万；支持 Qwen3.7-Max、DeepSeek-V4-Pro、GLM-5.2、Kimi-K2.6 等，一个 API Key 通用。另有 Token Plan 个人版（每日限量发售，次日 00:00 重置）。", "validity": "以控制台为准", "condition": "首次开通京东云 AI 平台 + 实名", "url": "https://docs.jdcloud.com/cn/jdaip/personal-package", "source": "第三方汇总", "verified_at": "2026-12-07", "needs_review": false, "tags": ["tokens", "新用户"]}, {"id": "qiniu-ai", "platform": "七牛云", "product": "AI 大模型广场", "type": "oneoff", "benefit": "300 万 tokens 资源包（2 年）", "detail": "创建第一个 API Key 即激活 300 万 tokens 免费资源包，自领取起有效期 2 年；聚合 Claude / GPT / DeepSeek / Qwen / Kimi / GLM / MiniMax，OpenAI 与 Anthropic 双协议兼容。不是永久免费，也不按日重置。", "validity": "2 年", "condition": "七牛云账号实名 + 创建首个 API Key", "url": "https://www.qiniu.com/ai", "source": "第三方汇总", "verified_at": "2026-12-07", "needs_review": false, "tags": ["tokens", "聚合平台"]}, {"id": "kimi-new", "platform": "月之暗面 Kimi", "product": "Kimi 开放平台", "type": "oneoff", "benefit": "15 元代金券（3 个月）", "detail": "国内手机号注册的新用户注册即赠 15 元代金券，完成实名认证后发放，自发放之日起 3 个月内有效，自动抵扣 API 调用消耗，无需手动激活。", "validity": "3 个月", "condition": "国内手机号注册 + 实名认证", "url": "https://www.kimi.com/zh-cn/help/kimi-api/api-free-trial", "source": "官方帮助中心", "verified_at": "2026-12-07", "needs_review": false, "tags": ["代金券", "新用户"]}, {"id": "ctyun-tokenhub", "platform": "天翼云", "product": "星辰 TokenHub", "type": "oneoff", "benefit": "免费量包（每模型限领一次）", "detail": "2026 年 11 月起上线「免费量包」替代原免费体验权益，同一模型限领一次，已开通免费体验的模型不可再领。此前新春活动曾一次性放送文本类模型 2500 万 tokens，这类大额活动随节点出现。", "validity": "按量包规则", "condition": "天翼云账号 + 实名，进入息壤模型推理控制台领取", "url": "https://www.ctyun.cn/document/11061839/00000000", "source": "官方产品动态", "verified_at": "2026-12-07", "needs_review": false, "tags": ["tokens", "新用户"]}, {"id": "huawei-agentarts", "platform": "华为云", "product": "AgentArts 智果", "type": "oneoff", "benefit": "默认 200 万 tokens 免费额度", "detail": "开通 AgentArts 后平台默认提供 200 万 tokens 免费额度，无需额外配置，可用于模型调测与智能体试运行。额度用完或通过 API 调智能体，需开通 MaaS 模型服务并计费。", "validity": "以平台显示为准", "condition": "开通华为云 AgentArts 并实名", "url": "https://support.huaweicloud.com/lowcode-agentarts/agentarts_05_0186.html", "source": "官方文档", "verified_at": "2026-12-07", "needs_review": false, "tags": ["tokens", "智能体"]}, {"id": "stepfun-new", "platform": "阶跃星辰", "product": "阶跃 AI", "type": "trial", "benefit": "注册 160 积分，7 天全功能体验", "detail": "新注册用户从注册完成起三日内连续登录，共计获得 160 积分，可享 7 个完整自然日的全功能体验（含 StepClaw 云端 / 桌面端部署）。此前的 Step Plan「新用户 15 天 Mini 免费体验」活动已于 2026-07-18 截止，勿按旧攻略操作。", "validity": "7 天", "condition": "新注册 + 三日内连续登录", "url": "https://www.stepfun.com/subscription/membership-benefits-explanation", "source": "官方页面", "verified_at": "2026-12-07", "needs_review": false, "tags": ["积分", "试用", "Coding"]}, {"id": "sensetime-raccoon", "platform": "商汤科技", "product": "小浣熊", "type": "daily", "benefit": "免费版每日 300 积分", "detail": "免费版 ¥0 永久，每日赠送 300 积分，每日 0 点重置、不累计，仅限标准模型。付费版为每日 500 积分 + 每月 10000 积分，团队版每日 1000 积分/人 + 每月 30000 积分/人。免费版含 AI 对话、PPT 标准模式、全部模板、每对话 5 个文件（80MB）、500MB 存储。", "validity": "长期，每日刷新", "condition": "注册小浣熊即可使用免费版", "url": "https://xiaohuanxiong.com/pricing", "source": "官方定价页", "verified_at": "2026-12-07", "needs_review": false, "tags": ["积分", "每日刷新", "办公"]}];
+const TYPE_ORDER = ["signin","daily","oneoff","forever","promo","trial"];
+const state = { type: "all", platform: "all", q: "" };
+const grid = document.getElementById("grid");
+const cards = [...grid.querySelectorAll(".card")];
+const shown = document.getElementById("shown");
+const empty = document.getElementById("empty");
+
+function apply(){
+  let n = 0;
+  for (const card of cards){
+    const okType = state.type === "all" || card.dataset.type === state.type;
+    const okPlat = state.platform === "all" || card.dataset.platform === state.platform;
+    const okQ = !state.q || card.dataset.search.includes(state.q);
+    const show = okType && okPlat && okQ;
+    card.style.display = show ? "" : "none";
+    if (show) n++;
+  }
+  shown.textContent = n;
+  empty.style.display = n ? "none" : "block";
+}
+
+document.getElementById("q").addEventListener("input", e => {
+  state.q = e.target.value.trim().toLowerCase();
+  apply();
+});
+document.getElementById("platform").addEventListener("change", e => {
+  state.platform = e.target.value;
+  apply();
+});
+document.getElementById("chips").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  state.type = btn.dataset.filter;
+  apply();
+});
+document.getElementById("stats").addEventListener("click", e => {
+  const btn = e.target.closest(".stat");
+  if (!btn) return;
+  const t = btn.dataset.jump;
+  const chip = document.querySelector('.chip[data-filter="' + t + '"]');
+  if (chip) chip.click();
+  document.querySelector(".toolbar").scrollIntoView({behavior:"smooth", block:"start"});
+});
+apply();
+</script>
+</body>
+</html>

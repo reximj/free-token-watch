@@ -1,0 +1,100 @@
+Kimi 开放平台免费试用与代金券说明 - Kimi 帮助中心
+产品 产品 产品
+Kimi Kimi Work Kimi Code Kimi 移动端 Kimi 浏览器扩展 Kimi for Office 下载
+全部产品
+构建应用 AI 应用与网站生成器 PPT AI 演示文稿生成工具 文档 AI 文档 Agent 表格 AI 表格 Agent 设计 AI 设计生成器 深度研究 AI 研究 Agent 插件 连接工具与数据 技能 复用专业知识 集群 运行多智能体任务
+全部功能
+Kimi K3.2 Flash 新 Kimi K3.1 Pro Kimi K3 Kimi K2.7 Code Kimi K2.6 Kimi K2.5
+全部模型
+API API
+使用场景 使用场景 精选使用场景
+搭建 MVP 网站 创建作品集网站 搭建博客网站 开展学术研究 开展市场调研 生成商业计划书 制作简历 制作宣传册
+全部使用场景
+精选工具
+AI 3D 游戏创作工具 AI 落地页生成器 图片生成网站 AI 文档生成器 浏览器智能体 AI 编程智能体 AI Python 代码生成器 AI C++ 代码生成器
+全部 AI 能力
+案例展示
+构建应用 Agent 集群 深度研究 PPT 表格 文档 设计
+全部案例
+企业服务 企业服务 Kimi 企业版 金融行业解决方案 企业版定价 联系销售
+研究 研究 Kimi K3.2 Flash Kimi K3.1 Pro Kimi K3 PerceptionBench Kimi K2.6 Agent Swarm WorldVQA Kimi K2.5 Kimi Vendor Verifier Kimi K2 Thinking Kimi K2
+全部研究
+资源 资源 支持与文档
+帮助中心 Kimi Code 文档
+Kimi Work 入门指南 Kimi Code 入门指南
+全部教程
+AI Agent 详解 多智能体系统 并行智能体 什么是 Vibe Coding 搭建落地页 制作海报 撰写商业提案
+全部文章
+定价 定价
+下载 下载
+下载 试用 Kimi
+新手入门
+Agent模式
+Kimi Work
+插件和技能
+Kimi 浏览器扩展
+表格和文档
+深度研究
+构建应用
+3D Make
+会员订阅
+Kimi Code
+Kimi API与企业合作 Kimi API 介绍
+调用 API 报错（错误码说明）
+API 计费说明
+余额消耗查询
+速率限制与提速
+模型选择与性能对比
+免费测试权益
+API 调用常见问题
+账号与认证
+充值与开票
+模型能力
+商务合作与联系销售
+Kimi Business
+Kimi Claw
+My Kimi
+Kimi 黑板报
+常见问题
+帮助中心 Kimi API与企业合作 免费测试权益
+免费测试权益
+Kimi 开放平台为符合条件的国内用户提供 15 元代金券 ，便于在正式接入前测试模型能力。
+领取规则
+适用对象 ：国内站（ platform.kimi.com ）注册用户，需先完成个人或企业实名认证。
+领取条件 ： 完成首次充值后 可领取 15 元代金券（注册或仅完成认证不会自动发放）。
+有效期 ：代金券自发放之日起 3 个月 内有效，过期自动失效。
+适用模型
+支持 ： kimi-k3.1-pro 、 kimi-k3 。
+不支持 ：高速版 kimi-k3.1-pro-highspeed 不适用该代金券。
+可用模型与赠券适用范围以 Playground 和账户页面的实际显示为准。如需在充值前先行体验，可在 Playground 中进行最小化测试。
+代金券使用说明
+代金券自动应用于支持模型的 API 调用消耗，无需手动激活。
+扣费时 优先使用代金券余额 ，再扣除充值现金余额。
+可在控制台「费用明细」页面，或通过 查询余额接口 的 voucher_balance 字段查看剩余额度。
+代金券用完后
+代金券用尽后，API 调用将从充值现金余额中扣费。若账户可用余额不足，API 将返回 429 exceeded_current_quota_error 。你可以在控制台随时充值，到账后即可继续调用。
+本文是否对你有帮助
+上一篇 模型选择与性能对比 下一篇 API 调用常见问题
+领取规则
+适用模型
+代金券使用说明
+代金券用完后
+跟随系统
+简体中文
+Kimi Kimi Work Kimi Code Kimi 移动端 Kimi 浏览器扩展 Kimi for Office Kimi 开放平台 下载 全部产品
+个人版 企业版 API
+企业服务
+Kimi 企业版 金融行业解决方案 联系销售
+构建应用 PPT 文档 表格 设计 深度研究 插件 技能 集群 Kimi Claw 全部功能
+Kimi K3.2 Flash 技术博客 Kimi K3.1 Pro 技术博客 Kimi K3 技术博客 Kimi K2.6 技术博客 Kimi K2.5 技术博客 PerceptionBench Agent Swarm WorldVQA 全部研究
+使用场景
+搭建 MVP 网站 创建作品集网站 搭建博客网站 开展学术研究 生成商业计划书 制作宣传册 案例展示 全部使用场景
+Kimi Work 入门指南 Kimi Code 入门指南 全部教程
+支持与文档
+帮助中心 Kimi Code 文档
+精选工具
+AI 3D 游戏创作工具 AI 落地页生成器 图片生成网站 AI 文档生成器 浏览器智能体 AI 编程智能体 AI Python 代码生成器 AI C++ 代码生成器 全部 AI 能力
+AI Agent 详解 多智能体系统 什么是 Vibe Coding 搭建落地页 制作海报 全部文章
+Kimi K3.2 Flash Kimi K3.1 Pro Kimi K3 Kimi K2.7 Code Kimi K2.6 Kimi K2.5 全部模型
+Moonshot AI 品牌指南 新闻 招聘 服务条款 隐私政策
+© 2026 北京月之暗面科技股份有限公司 | 京ICP备2023011302号-14 | 京B2-20240852 | 京公网安备11010802043150号
