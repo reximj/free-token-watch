@@ -3,7 +3,7 @@
     "title": "免费 Token 情报站",
     "subtitle": "国内外大模型免费额度 / 签到积分 / 限时活动集合",
     "updated_at": "2026-12-30",
-    "version": 1,
+    "version": 2,
     "note": "免费政策变动频繁。每条均标注核实日期与来源；source 为「第三方汇总」的条目建议以官方页面为准。"
   },
   "deals": [
@@ -502,6 +502,44 @@
         "积分",
         "每日刷新",
         "办公"
+      ]
+    },
+    {
+      "id": "cloudflare-workers-ai-free",
+      "platform": "Cloudflare",
+      "product": "Workers AI",
+      "type": "daily",
+      "benefit": "每日 10,000 Neurons 免费额度（约 $0.011/千 Neurons 计费单位）",
+      "detail": "Workers Free 计划包含 Workers AI，每日可免费使用总计 10,000 Neurons；超出需升级 Workers Paid（$0.011/1,000 Neurons）。所有限额每日 00:00 UTC 重置，超限后请求报错。部分前沿模型（如 @cf/zai-org/glm-5.2、@cf/deepseek-ai/deepseek-v4-pro-0813、@cf/moonshotai/kimi-k2.6 等）需 Paid 计划或预付 AI Gateway credits 才能访问。",
+      "validity": "长期，每日刷新",
+      "condition": "注册 Cloudflare 账号并使用 Workers Free 计划，无需绑定支付方式（部分模型除外）",
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "source": "AI 自动检索（待复核）",
+      "verified_at": "2026-12-30",
+      "needs_review": true,
+      "tags": [
+        "海外",
+        "每日免费额度",
+        "免费层"
+      ]
+    },
+    {
+      "id": "groq-free-tier",
+      "platform": "Groq",
+      "product": "GroqCloud API",
+      "type": "forever",
+      "benefit": "Free Plan 免费层：whisper-large-v3 1.8K RPM / 7.2K RPD，prompt-guard 等模型 500K RPM",
+      "detail": "Groq 免费层（Free Plan）长期存在，速率限制按组织维度计算：whisper-large-v3 与 turbo 为 1.8K RPM / 7.2K RPD；meta-llama/llama-prompt-guard-2-22m/86m、openai/gpt-oss-120b/20b、qwen/qwen3.8-27b 为 200K RPM；canopylabs/orpheus 系列 1.2K RPM / 3.6K RPD。缓存 token 不计入限额。页面未给出 Free Plan 的 TPM/TPD 具体数值，需在账户 limits 页查看实际额度。",
+      "validity": "长期（免费层）",
+      "condition": "注册 GroqCloud 账号获取 API Key，无需绑定支付方式",
+      "url": "https://console.groq.com/docs/rate-limits",
+      "source": "AI 自动检索（待复核）",
+      "verified_at": "2026-12-30",
+      "needs_review": true,
+      "tags": [
+        "海外",
+        "免费层",
+        "速率限制"
       ]
     }
   ]
