@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30 02:42:31",
+  "checked_at": "2026-12-30 02:50:16",
   "sources": {
     "minimax-code": {
       "platform": "MiniMax",
@@ -400,6 +400,208 @@
       "deals": [
         "sensetime-raccoon"
       ]
+    },
+    "google-gemini-api": {
+      "platform": "Google Gemini",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "status": "first-run",
+      "http": 200,
+      "hash": "bc76b790be6997a34c9cb987aa7357dcaf4135140ddfbfd1d917cc4fc793c027",
+      "summary": [],
+      "error": null,
+      "deals": [],
+      "thin": true
+    },
+    "groq-rate-limits": {
+      "platform": "Groq",
+      "url": "https://console.groq.com/docs/rate-limits",
+      "status": "first-run",
+      "http": 200,
+      "hash": "9da890dd2cacbd02fabbd708eafd44801aef0fd59cd4c88529e87e62d7092462",
+      "summary": [
+        "Rate Limits - GroqDocs",
+        "Overview Quickstart Models OpenAI Compatibility Responses API Rate Limits Templates API Reference Core Features",
+        "Rate Limits",
+        "Rate limits act as control measures to regulate how frequently users and applications can access our API within specified timeframes. These limits help ensure service stability, fair access, and protection",
+        "Understanding Rate Limits",
+        "Rate limits are measured in:",
+        "RPM: Requests per minute",
+        "RPD: Requests per day",
+        "TPD: Tokens per day",
+        "Cached tokens do not count towards your rate limits.",
+        "Rate limits apply at the organization level, not individual users. You can hit any limit type depending on which threshold you reach first.",
+        "Example: Let's say your RPM = 50 and your TPM = 200K. If you were to send 50 requests with only 100 tokens within a minute, you would reach your limit even though you did not send 200K tokens within those"
+      ],
+      "error": null,
+      "deals": [],
+      "thin": false
+    },
+    "openrouter-limits": {
+      "platform": "OpenRouter",
+      "url": "https://openrouter.ai/docs/api-reference/limits",
+      "status": "first-run",
+      "http": 200,
+      "hash": "81d65cb6ef25882572af47a64a88a820a279421bc134554dd06d472ea8866404",
+      "summary": [
+        "API Credit & Rate Limits - Handle 402 and 429 Errors",
+        "How do I use the best free models in OpenRouter? How do I get started using decision models like Jev?",
+        "Credits",
+        "Rate limits Handling 429 errors",
+        "Mid-stream rate limits",
+        "Credit Limits and Rate Limits",
+        "Making additional accounts or API keys will not affect your rate limits, as we govern capacity globally. We do however have different rate limits for different models, so you can share the load that way if you do run into issues.",
+        "Credit limits How much you can spend (account balance, per-key credit caps, and the in-flight spending budget) 402 GET /api/v1/credits (account balance); GET /api/v1/key → limit_remaining (per-key cap); error.metadata.limit_source on the error response",
+        "Rate limits How many requests or tokens you can send (org-configured capacity limits , free-model request caps, key-management caps, per-IP burst limits, new-account limits, and DDoS protection) 429 X-Ratelimit-*-Tokens / X-Ratelimit-*-Requests headers when a capacity limit applies; X-RateLimit-* headers on free-model, key-management, per-IP, and new-account limit errors",
+        "GET /api/v1/credits Account-level Management API key or an org-admin / owner-created personal key Account-wide total_credits purchased and total_usage (remaining balance is total_credits - total_usage ). Returns 403 for workspace-scoped management keys and non-admin inference keys.",
+        "is_free_tier: false,",
+        "free_model_daily_requests: {"
+      ],
+      "error": null,
+      "deals": [],
+      "thin": false
+    },
+    "github-models": {
+      "platform": "GitHub Models",
+      "url": "https://docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models",
+      "status": "first-run",
+      "http": 200,
+      "hash": "9bb1461e135b70ad9b8b742c7e500f152dce5fbecf38b3f2e527867161fc77ba",
+      "summary": [
+        "As of July 30, 2026, GitHub Models has been fully retired. The playground, model catalog, inference API, and bring your own key (BYOK) are no longer available to any customer."
+      ],
+      "error": null,
+      "deals": [],
+      "thin": false
+    },
+    "cloudflare-workers-ai": {
+      "platform": "Cloudflare Workers AI",
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "status": "first-run",
+      "http": 200,
+      "hash": "eab513b48376ff223c214cb6eea0b40d785e534d1c0831a7ecb89e03cb83c6df",
+      "summary": [
+        "Pricing · Cloudflare Workers AI docs Skip to content Documentation Index Fetch the complete documentation index at: https://developers.cloudflare.com/workers-ai/llms.txt Use this file to discover all available pages before exploring further.",
+        "/ Pricing",
+        "Pricing",
+        "Last updated Dec 23, 2026 | Copy as Markdown | View as Markdown | Agent setup Overview Pay with AI Gateway credits What are Neurons? LLM model pricing Embeddings model pricing Image model pricing Audio model pricing Other model pricing",
+        "Workers AI has updated pricing to be more granular, with per-model unit-based pricing presented, but still billing in neurons in the back end.",
+        "Workers AI is included in both the Free and Paid Workers plans and is priced at $0.011 per 1,000 Neurons .",
+        "Our free allocation allows anyone to use a total of 10,000 Neurons per day at no charge . To use more than 10,000 Neurons per day, you need to sign up for the Workers Paid plan . On Workers Paid, you will be charged at $0.011 / 1,000 Neurons for any usage above the free allocation of 10,000 Neurons per day.",
+        "All limits reset daily at 00:00 UTC. If you exceed any one of the above limits, further operations will fail with an error.",
+        "Free",
+        "allocation",
+        "Workers Free",
+        "10,000 Neurons per day"
+      ],
+      "error": null,
+      "deals": [],
+      "thin": false
+    },
+    "mistral-pricing": {
+      "platform": "Mistral AI",
+      "url": "https://docs.mistral.ai/deployment/laplateforme/pricing/",
+      "status": "first-run",
+      "http": 200,
+      "hash": "937b79aff0582346db7b7b5f98689fbefa7efa2cb923200d80a43d4796972118",
+      "summary": [
+        "Mistral Pricing | Vibe Plans and Enterprise Skip to content",
+        "Pricing",
+        "Free",
+        "Start Free",
+        "API Pricing",
+        "Pay-as-you-go pricing across all Mistral models, from frontier reasoning to edge and specialized APIs.",
+        "View API pricing",
+        "Up to 6x free",
+        "Up to 5x free",
+        "Up to 40x free",
+        "Does Mistral have a free plan?",
+        "Yes, Mistral’s Free plan provides limited access to Vibe , including our latest models, chat, search, creation, and Vibe for code for agentic coding in your terminal. On the Free plan, you also get access to Mistral Studio ."
+      ],
+      "error": null,
+      "deals": [],
+      "thin": false
+    },
+    "huggingface-inference": {
+      "platform": "Hugging Face",
+      "url": "https://huggingface.co/docs/inference-providers/pricing",
+      "status": "first-run",
+      "http": 200,
+      "hash": "0291477c144b37075a37850e35198d31990eccf74ec6eba33231f5675d62c4e5",
+      "summary": [
+        "Pricing and Billing · Hugging Face",
+        "Pricing",
+        "Pricing and Billing",
+        "Inference Providers Pricing and Billing",
+        "Access 200+ models from leading AI inference providers with centralized, transparent, pay-as-you-go pricing. No infrastructure management required—just pay for what you use, with no markup from Hugging Face.",
+        "Included Monthly Credits",
+        "PRO users and Team or Enterprise organizations receive monthly credits to use with Inference Providers. Free users can use Inference Providers by purchasing credits, or by upgrading to PRO :",
+        "Account Type Monthly Credits Can be spent on Extra usage (pay-as-you-go)",
+        "Free Users None - yes (credits purchase required)",
+        "Credits included with a PRO, Team, or Enterprise subscription are general-purpose compute credits : on top of Inference Providers, they can also be spent on Inference Endpoints , upgraded CPU & GPU hardware for Spaces (including ZeroGPU usage beyond your quota), and Jobs . They are credited every month and applied automatically before any pay-as-you-go usage is billed.",
+        "Your monthly credits automatically apply when you route requests through Hugging Face. For Team or Enterprise organizations, credits are shared among all members.",
+        "To benefit from Team or Enterprise included credits, you need to explicitly specify the organization to be billed when performing the inference requests."
+      ],
+      "error": null,
+      "deals": [],
+      "thin": false
+    },
+    "cerebras-pricing": {
+      "platform": "Cerebras",
+      "url": "https://www.cerebras.ai/pricing",
+      "status": "first-run",
+      "http": 200,
+      "hash": "482a11fc3b9d3386a74bd21a574a2babe2ccc85b2adbfb002811e741b06c8c4a",
+      "summary": [
+        "Cerebras Inference Pricing | API and Enterprise Plans",
+        "Pricing",
+        "Cerebras Inference Pricing",
+        "Cerebras Inference Tier Pricing",
+        "Developer Tier Pricing",
+        "Get started in minutes, test workloads with low latency, scale to real time applications, and move to production easily with simple controls and flexible pricing."
+      ],
+      "error": null,
+      "deals": [],
+      "thin": false
+    },
+    "cohere-rate-limits": {
+      "platform": "Cohere",
+      "url": "https://docs.cohere.com/docs/rate-limits",
+      "status": "first-run",
+      "http": 200,
+      "hash": "49f39474096c2fe99d9950bb1b5d5e95b85368dc6d1ed9e06e1cdf483c98212b",
+      "summary": [
+        "Different Types of API Keys and Rate Limits | Cohere Learn more .\"> For AI agents: a documentation index is available at the root level at /llms.txt. Append /llms.txt to any URL for a page-level index, or .md for the markdown version of any page.",
+        "Different Types of API Keys and Rate Limits",
+        "Cohere offers three kinds of API keys:",
+        "Trial keys are free but limited in usage.",
+        "Production keys are paid and much less limited in usage.",
+        "Evaluation keys are free and have the same rate limits as production keys. They are granted by Cohere. To request one, contact sales@cohere.com .",
+        "You can create a trial or production key on the API keys page . For more details on pricing please see our pricing docs .",
+        "Prod keys work like trial keys for newer model variants such as Command A Reasoning. Please contact sales@cohere.com if you intend to use those models in production.",
+        "Trial keys (and prod keys on newer Chat model variants) are limited to 1,000 API calls a month.",
+        "Model Trial rate limit Production and evaluation rate limit",
+        "Endpoint Trial rate limit Production and evaluation rate limit",
+        "If you have any questions or want to speak about getting a rate limit increase, reach out to support@cohere.com ."
+      ],
+      "error": null,
+      "deals": [],
+      "thin": false
+    },
+    "together-pricing": {
+      "platform": "Together AI",
+      "url": "https://www.together.ai/pricing",
+      "status": "first-run",
+      "http": 200,
+      "hash": "46fd354c977ff2bbe2bc8d83ddfbaca5e54e1acbbbcf3094fca65a71cca3921c",
+      "summary": [
+        "Pricing | Together AI Webflow Analyze/Optimize tracking bridge -->",
+        "Pricing",
+        "Free",
+        "Pricing overview"
+      ],
+      "error": null,
+      "deals": [],
+      "thin": false
     }
   },
   "changed": [],
@@ -411,7 +613,8 @@
     "modelscope-free",
     "tencent-hunyuan",
     "xfyun-spark",
-    "deepseek-platform"
+    "deepseek-platform",
+    "google-gemini-api"
   ],
   "review_queue": []
 }
