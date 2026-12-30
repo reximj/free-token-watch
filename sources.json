@@ -1,7 +1,7 @@
 {
   "meta": {
     "desc": "每日巡检的官方监控源。check.py 抓取页面文本、与上次快照比对；有变化时写入 data/changes/ 并进入复核队列。",
-    "keywords": ["免费", "赠送", "签到", "积分", "额度", "限时", "trial", "free", "quota", "credit"]
+    "keywords": ["免费", "赠送", "签到", "积分", "额度", "限时", "trial", "free", "free tier", "credits", "rate limit", "quota", "credit"]
   },
   "sources": [
     {
@@ -143,6 +143,76 @@
       "url": "https://xiaohuanxiong.com/pricing",
       "deals": ["sensetime-raccoon"],
       "keywords": ["积分", "免费", "每日", "赠送"]
+    },
+    {
+      "id": "google-gemini-api",
+      "platform": "Google Gemini",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "deals": [],
+      "keywords": ["free tier", "free of charge", "rate limits", "RPM", "TPM"]
+    },
+    {
+      "id": "groq-rate-limits",
+      "platform": "Groq",
+      "url": "https://console.groq.com/docs/rate-limits",
+      "deals": [],
+      "keywords": ["free", "rate limits", "tokens per day", "RPM", "requests per day"]
+    },
+    {
+      "id": "openrouter-limits",
+      "platform": "OpenRouter",
+      "url": "https://openrouter.ai/docs/api-reference/limits",
+      "deals": [],
+      "keywords": ["free", "rate limit", ":free", "credits", "requests per day"]
+    },
+    {
+      "id": "github-models",
+      "platform": "GitHub Models",
+      "url": "https://docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models",
+      "deals": [],
+      "keywords": ["free", "rate limit", "requests per day", "playground", "included"]
+    },
+    {
+      "id": "cloudflare-workers-ai",
+      "platform": "Cloudflare Workers AI",
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "deals": [],
+      "keywords": ["free", "neurons", "allocation", "daily", "pricing"]
+    },
+    {
+      "id": "mistral-pricing",
+      "platform": "Mistral AI",
+      "url": "https://docs.mistral.ai/deployment/laplateforme/pricing/",
+      "deals": [],
+      "keywords": ["free", "experiment", "rate limit", "tokens", "pricing"]
+    },
+    {
+      "id": "huggingface-inference",
+      "platform": "Hugging Face",
+      "url": "https://huggingface.co/docs/inference-providers/pricing",
+      "deals": [],
+      "keywords": ["free", "credits", "monthly", "included", "pricing"]
+    },
+    {
+      "id": "cerebras-pricing",
+      "platform": "Cerebras",
+      "url": "https://www.cerebras.ai/pricing",
+      "deals": [],
+      "keywords": ["free", "tokens per day", "rate limit", "trial", "pricing"]
+    },
+    {
+      "id": "cohere-rate-limits",
+      "platform": "Cohere",
+      "url": "https://docs.cohere.com/docs/rate-limits",
+      "deals": [],
+      "keywords": ["trial", "free", "rate limit", "keys", "monthly"]
+    },
+    {
+      "id": "together-pricing",
+      "platform": "Together AI",
+      "url": "https://www.together.ai/pricing",
+      "deals": [],
+      "keywords": ["free", "credits", "trial", "pricing", "rate limit"]
     }
   ]
 }
