@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30 02:34:22",
+  "checked_at": "2026-12-30 02:42:31",
   "sources": {
     "minimax-code": {
       "platform": "MiniMax",
@@ -130,15 +130,29 @@
     "volcengine-ark": {
       "platform": "火山方舟",
       "url": "https://www.volcengine.com/docs/82379/1159200",
-      "status": "failed",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "hash": "9bd0cfe685b98c2ce6a4a66d2f2a5b73f203cb2155cd7819f1819a16f93027c4",
-      "summary": [],
-      "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
+      "summary": [
+        "开通管理 - 火山方舟 - 火山引擎",
+        "协作奖励计划",
+        "Seedance 模型开通、使用与退订说明",
+        "安心体验模式细则说明",
+        "开通管理",
+        "MCP 云产品一键授权开通相关协议",
+        "火山方舟 平台功能 开通管理",
+        "在 开通管理页 ，您可以清晰了解当前商品的开通状态、免费额度消耗情况、模型用量上限使用情况、推理输入/输出定价、LoRA 精调定价、全量精调定价、模型级别限流。可以在当前页面配置开通/关闭服务、查看模型的接入文档。 ​",
+        "开通模型服务 ​",
+        "点击目标模型的 开通服务 按钮，在弹窗中勾选 全选 及 自动开通新增模型 。开启后，系统将自动为后续新增且支持自动开通的模型开通服务。 ​",
+        "Doubao-Seed-Evolving、Seedance 系列模型不在自动开通范围内，如需使用，请在开通管理页手动开通模型服务。 ​",
+        "开通状态说明 ​"
+      ],
+      "error": null,
       "deals": [
         "volcengine-daily",
         "volcengine-new-model"
-      ]
+      ],
+      "thin": false
     },
     "siliconflow-pricing": {
       "platform": "硅基流动",
@@ -390,7 +404,6 @@
   },
   "changed": [],
   "failed": [
-    "volcengine-ark",
     "sensetime-raccoon"
   ],
   "thin": [
