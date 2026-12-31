@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-30 03:06:33",
+  "checked_at": "2026-12-31 07:38:49",
   "sources": {
     "minimax-code": {
       "platform": "MiniMax",
       "url": "https://agent.minimaxi.com/docs/code/account/usage",
-      "status": "ok",
+      "status": "changed",
       "http": 200,
-      "hash": "e38f6fe449a7fc74f882e909fd63db26755202f99756daa04211a848d62aabe8",
+      "hash": "90e3a7f5a652eb3fdbebd2462398d2dbe906001416aa3e779b989e29d363c2fd",
       "summary": [
         "M Plan 与积分 - MiniMax Code 文档",
         "M Plan 与积分",
@@ -63,9 +63,9 @@
     "zhipu-promo": {
       "platform": "智谱 AI",
       "url": "https://docs.bigmodel.cn/cn/update/promotion",
-      "status": "ok",
+      "status": "changed",
       "http": 200,
-      "hash": "3198ffbe22409284b89a6110e25e39f5a4f58b4a6242ce139d1be6d172394ab7",
+      "hash": "d1657934632216c1faeca8d1e79355771b4d92ceb4aa7c6f8d6e9a4a3f47fb4f",
       "summary": [
         "上新活动 - 智谱AI开放文档",
         "上新活动",
@@ -130,29 +130,15 @@
     "volcengine-ark": {
       "platform": "火山方舟",
       "url": "https://www.volcengine.com/docs/82379/1159200",
-      "status": "ok",
-      "http": 200,
+      "status": "failed",
+      "http": null,
       "hash": "9bd0cfe685b98c2ce6a4a66d2f2a5b73f203cb2155cd7819f1819a16f93027c4",
-      "summary": [
-        "开通管理 - 火山方舟 - 火山引擎",
-        "协作奖励计划",
-        "Seedance 模型开通、使用与退订说明",
-        "安心体验模式细则说明",
-        "开通管理",
-        "MCP 云产品一键授权开通相关协议",
-        "火山方舟 平台功能 开通管理",
-        "在 开通管理页 ，您可以清晰了解当前商品的开通状态、免费额度消耗情况、模型用量上限使用情况、推理输入/输出定价、LoRA 精调定价、全量精调定价、模型级别限流。可以在当前页面配置开通/关闭服务、查看模型的接入文档。 ​",
-        "开通模型服务 ​",
-        "点击目标模型的 开通服务 按钮，在弹窗中勾选 全选 及 自动开通新增模型 。开启后，系统将自动为后续新增且支持自动开通的模型开通服务。 ​",
-        "Doubao-Seed-Evolving、Seedance 系列模型不在自动开通范围内，如需使用，请在开通管理页手动开通模型服务。 ​",
-        "开通状态说明 ​"
-      ],
-      "error": null,
+      "summary": [],
+      "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
       "deals": [
         "volcengine-daily",
         "volcengine-new-model"
-      ],
-      "thin": false
+      ]
     },
     "siliconflow-pricing": {
       "platform": "硅基流动",
@@ -213,9 +199,9 @@
     "baidu-qianfan": {
       "platform": "百度千帆",
       "url": "https://cloud.baidu.com/product/qianfan.html",
-      "status": "ok",
+      "status": "changed",
       "http": 200,
-      "hash": "e44f729893a0014cffa0241f7811aaf295e929016a748ce6362608c0cff012cc",
+      "hash": "693ed4333e302bd93c70443d288f696654421aa1bcdf44fc274d0f8206972c15",
       "summary": [
         "一个订阅，多模型共享统一额度，按需切换"
       ],
@@ -256,9 +242,9 @@
     "jdcloud-jdaip": {
       "platform": "京东云",
       "url": "https://docs.jdcloud.com/cn/jdaip/personal-package",
-      "status": "ok",
+      "status": "changed",
       "http": 200,
-      "hash": "d3ef44aff53a473624adbeca6cd28ce481a609a97a995cf52060ec5205b9a8f9",
+      "hash": "7d874c1149e5106b93fc18d2d6dd4b0bac24e8e43aeb5380415313a836c646ae",
       "summary": [],
       "error": null,
       "deals": [
@@ -295,9 +281,9 @@
     "kimi-free-trial": {
       "platform": "Kimi",
       "url": "https://www.kimi.com/zh-cn/help/kimi-api/api-free-trial",
-      "status": "ok",
+      "status": "changed",
       "http": 200,
-      "hash": "53ef07cefdbedd27ec95eea326977921003e8f5ee5af5836a5117a04934c7cd9",
+      "hash": "51a8b1482ffb2bdd6bc4a48f831a5814ef78b26509f48fa10a17a1daaff4902f",
       "summary": [
         "Kimi 开放平台免费试用与代金券说明 - Kimi 帮助中心",
         "免费测试权益",
@@ -321,9 +307,9 @@
     "ctyun-tokenhub": {
       "platform": "天翼云",
       "url": "https://www.ctyun.cn/document/11061839/00000000",
-      "status": "ok",
+      "status": "changed",
       "http": 200,
-      "hash": "ea6fafd820c8e2d4e20dddbc68fc9608b5e18cdb873ac3aacc83bcd1f592804a",
+      "hash": "ed80dc55940f75b998dd11e94e6a10990bd3cfb14e13e4db420aaf7153064a4e",
       "summary": [
         "天翼云最新优惠活动，涵盖免费试用，产品折扣等，助您降本增效！",
         "热门活动",
@@ -392,14 +378,28 @@
     "sensetime-raccoon": {
       "platform": "商汤小浣熊",
       "url": "https://xiaohuanxiong.com/pricing",
-      "status": "failed",
-      "http": null,
-      "hash": null,
-      "summary": [],
-      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "status": "first-run",
+      "http": 200,
+      "hash": "4ad46bacec7a389d53d27c7786a591fc6c06984052b3cc6db5e10aeb71facb33",
+      "summary": [
+        "课程中心 定价 赚取积分 免费 AI 实战季 热门 AI 实战季 热门 产品 网页端 桌面端 移动端 微信小程序",
+        "课程中心 定价 赚取积分 免费 联系我们 平台账号",
+        "NEW · 积分订阅体系 订阅与部署",
+        "一份订阅决定权益层，积分控制每一次算力消耗",
+        "积分赠送 300 积分/日",
+        "日积分领取后 7 天有效",
+        "免费使用",
+        "积分赠送 500 积分/日",
+        "额外 10000 积分/月",
+        "日积分领取后 7 天有效 · 月积分按订阅周期发放",
+        "积分赠送 1000 积分/日/人",
+        "额外 30000 积分/月/人"
+      ],
+      "error": null,
       "deals": [
         "sensetime-raccoon"
-      ]
+      ],
+      "thin": false
     },
     "google-gemini-api": {
       "platform": "Google Gemini",
@@ -439,9 +439,9 @@
     "openrouter-limits": {
       "platform": "OpenRouter",
       "url": "https://openrouter.ai/docs/api-reference/limits",
-      "status": "ok",
+      "status": "changed",
       "http": 200,
-      "hash": "81d65cb6ef25882572af47a64a88a820a279421bc134554dd06d472ea8866404",
+      "hash": "35d62455fd5796123c47efbb4982b8ade4a757527be928114280d1afe85580fa",
       "summary": [
         "API Credit & Rate Limits - Handle 402 and 429 Errors",
         "How do I use the best free models in OpenRouter? How do I get started using decision models like Jev?",
@@ -604,9 +604,17 @@
       "thin": false
     }
   },
-  "changed": [],
+  "changed": [
+    "minimax-code",
+    "zhipu-promo",
+    "baidu-qianfan",
+    "jdcloud-jdaip",
+    "kimi-free-trial",
+    "ctyun-tokenhub",
+    "openrouter-limits"
+  ],
   "failed": [
-    "sensetime-raccoon"
+    "volcengine-ark"
   ],
   "thin": [
     "zhipu-free-model",
@@ -616,5 +624,14 @@
     "deepseek-platform",
     "google-gemini-api"
   ],
-  "review_queue": []
+  "review_queue": [
+    "baidu-ernie-free",
+    "baidu-qianfan-new",
+    "ctyun-tokenhub",
+    "jdcloud-joybuilder",
+    "kimi-new",
+    "minimax-code-checkin",
+    "zhipu-coding-trial-card",
+    "zhipu-new-user"
+  ]
 }

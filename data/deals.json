@@ -2,8 +2,8 @@
   "meta": {
     "title": "免费 Token 情报站",
     "subtitle": "国内外大模型免费额度 / 签到积分 / 限时活动集合",
-    "updated_at": "2026-12-30",
-    "version": 2,
+    "updated_at": "2026-12-31",
+    "version": 3,
     "note": "免费政策变动频繁。每条均标注核实日期与来源；source 为「第三方汇总」的条目建议以官方页面为准。"
   },
   "deals": [
@@ -418,13 +418,13 @@
       "product": "Kimi 开放平台",
       "type": "oneoff",
       "benefit": "15 元代金券（3 个月）",
-      "detail": "国内手机号注册的新用户注册即赠 15 元代金券，完成实名认证后发放，自发放之日起 3 个月内有效，自动抵扣 API 调用消耗，无需手动激活。",
+      "detail": "国内站（platform.kimi.com）注册用户完成个人或企业实名认证后，需完成首次充值方可领取 15 元代金券（注册或仅完成认证不会自动发放）。代金券自发放之日起 3 个月内有效，自动应用于支持模型的 API 调用消耗，无需手动激活，扣费时优先使用代金券余额。支持模型：kimi-k3.1-pro、kimi-k3；高速版 kimi-k3.1-pro-highspeed 不适用。可在控制台「费用明细」或查询余额接口的 voucher_balance 字段查看剩余额度。",
       "validity": "3 个月",
-      "condition": "国内手机号注册 + 实名认证",
+      "condition": "国内手机号注册 platform.kimi.com + 完成实名认证 + 完成首次充值后领取",
       "url": "https://www.kimi.com/zh-cn/help/kimi-api/api-free-trial",
-      "source": "官方帮助中心",
-      "verified_at": "2026-12-07",
-      "needs_review": false,
+      "source": "AI 自动更新（待复核）",
+      "verified_at": "2026-12-31",
+      "needs_review": true,
       "tags": [
         "代金券",
         "新用户"

@@ -16,7 +16,7 @@ AI 3D 游戏创作工具 AI 落地页生成器 图片生成网站 AI 文档生�
 案例展示
 构建应用 Agent 集群 深度研究 PPT 表格 文档 设计
 全部案例
-企业服务 企业服务 Kimi 企业版 金融行业解决方案 企业版定价 联系销售
+企业服务 企业服务 Kimi 企业版 行业解决方案 企业版定价 联系销售
 研究 研究 Kimi K3.2 Flash Kimi K3.1 Pro Kimi K3 PerceptionBench Kimi K2.6 Agent Swarm WorldVQA Kimi K2.5 Kimi Vendor Verifier Kimi K2 Thinking Kimi K2
 全部研究
 资源 资源 支持与文档
@@ -84,7 +84,7 @@ Kimi 开放平台为符合条件的国内用户提供 15 元代金券 ，便于�
 Kimi Kimi Work Kimi Code Kimi 移动端 Kimi 浏览器扩展 Kimi for Office Kimi 开放平台 下载 全部产品
 个人版 企业版 API
 企业服务
-Kimi 企业版 金融行业解决方案 联系销售
+Kimi 企业版 行业解决方案 联系销售
 构建应用 PPT 文档 表格 设计 深度研究 插件 技能 集群 Kimi Claw 全部功能
 Kimi K3.2 Flash 技术博客 Kimi K3.1 Pro 技术博客 Kimi K3 技术博客 Kimi K2.6 技术博客 Kimi K2.5 技术博客 PerceptionBench Agent Swarm WorldVQA 全部研究
 使用场景
