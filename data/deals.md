@@ -1,6 +1,6 @@
 # 免费 Token 情报站 · 清单
 
-> 更新日期：2026-12-31　共 29 条。免费政策变动频繁，请以官方页面为准。
+> 更新日期：2027-01-01　共 29 条。免费政策变动频繁，请以官方页面为准。
 
 | 平台 | 产品 | 类型 | 免费权益 | 有效期 | 领取条件 | 来源 | 核实 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -19,11 +19,11 @@
 | DeepSeek | DeepSeek 开放平台 | 新用户赠送 | 新用户 300 万 tokens（30 天） | 30 天 | 新用户注册 | [官方](https://platform.deepseek.com/) | 2026-12-07 |
 | 京东云 | JoyBuilder 模型开发平台 | 新用户赠送 | 每模型 50 万 tokens，总计 500 万+ | 以控制台为准 | 首次开通京东云 AI 平台 + 实名 | [官方](https://docs.jdcloud.com/cn/jdaip/personal-package) | 2026-12-07 |
 | 七牛云 | AI 大模型广场 | 新用户赠送 | 300 万 tokens 资源包（2 年） | 2 年 | 七牛云账号实名 + 创建首个 API Key | [官方](https://www.qiniu.com/ai) | 2026-12-07 |
-| 月之暗面 Kimi | Kimi 开放平台 | 新用户赠送 | 15 元代金券（3 个月） | 3 个月 | 国内手机号注册 platform.kimi.com + 完成实名认证 + 完成首次充值后领取 | [官方](https://www.kimi.com/zh-cn/help/kimi-api/api-free-trial) | 2026-12-31 |
+| 月之暗面 Kimi | Kimi 开放平台 | 新用户赠送 | 15 元代金券（3 个月），适用 kimi-k3.1-pro、kimi-k3 | 3 个月（自发放之日起） | 国内手机号注册 platform.kimi.com + 完成实名认证 + 完成首次充值后领取 | [官方](https://www.kimi.com/zh-cn/help/kimi-api/api-free-trial) | 2027-01-01 |
 | 天翼云 | 星辰 TokenHub | 新用户赠送 | 免费量包（每模型限领一次） | 按量包规则 | 天翼云账号 + 实名，进入息壤模型推理控制台领取 | [官方](https://www.ctyun.cn/document/11061839/00000000) | 2026-12-07 |
 | 华为云 | AgentArts 智果 | 新用户赠送 | 默认 200 万 tokens 免费额度 | 以平台显示为准 | 开通华为云 AgentArts 并实名 | [官方](https://support.huaweicloud.com/lowcode-agentarts/agentarts_05_0186.html) | 2026-12-07 |
 | 智谱 AI | BigModel 开放平台 | 永久免费 | Flash 系列模型零费率 | 长期 | 注册并实名，获取 API Key | [官方](https://open.bigmodel.cn/pricing) | 2026-12-07 |
-| 硅基流动 | SiliconFlow | 永久免费 | 工具类 0 元模型 | 长期（政策可调整） | 注册后直接调用标价 0 的模型 | [官方](https://siliconflow.cn/pricing) | 2026-12-07 |
+| 硅基流动 | SiliconFlow | 永久免费 | 多个免费模型：Xing4.0-29B、Hunyuan-MT-7B、PaddleOCR-VL-1.5、bge-m3、bge-reranker-v2-m3、Kolors（生图）、SenseVoiceSmall（语音） | 长期（政策可调整） | 注册后直接调用标价 0 的模型 | [官方](https://siliconflow.cn/pricing) | 2027-01-01 |
 | 腾讯云 | 混元大模型 | 永久免费 | Hunyuan-Lite 永久免费 | 长期 | 开通腾讯混元大模型服务 | [官方](https://cloud.tencent.com/document/product/1729/97731) | 2026-12-07 |
 | 百度智能云 | 千帆 ModelBuilder | 永久免费 | ERNIE-Speed / Lite / Tiny 按量价格 0 元 | 长期 | 实名认证后直接调用 | [官方](https://cloud.baidu.com/product/qianfan.html) | 2026-12-07 |
 | 科大讯飞 | 星火大模型 | 永久免费 | Spark Lite 永久免费不限量 | 长期 | 注册讯飞开放平台并创建应用 | [官方](https://xinghuo.xfyun.cn/sparkapi) | 2026-12-07 |

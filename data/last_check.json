@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-31 07:38:49",
+  "checked_at": "2027-01-01 07:50:27",
   "sources": {
     "minimax-code": {
       "platform": "MiniMax",
       "url": "https://agent.minimaxi.com/docs/code/account/usage",
       "status": "changed",
       "http": 200,
-      "hash": "90e3a7f5a652eb3fdbebd2462398d2dbe906001416aa3e779b989e29d363c2fd",
+      "hash": "07a862088b9a1ee79940ce871c90c8777de2e497ccf384f87041379a563eff60",
       "summary": [
         "M Plan 与积分 - MiniMax Code 文档",
         "M Plan 与积分",
@@ -65,7 +65,7 @@
       "url": "https://docs.bigmodel.cn/cn/update/promotion",
       "status": "changed",
       "http": 200,
-      "hash": "d1657934632216c1faeca8d1e79355771b4d92ceb4aa7c6f8d6e9a4a3f47fb4f",
+      "hash": "4e6b90e1514d4de21b3ccc30bbe65b052b07caed4b36fb05a7753ba01db08004",
       "summary": [
         "上新活动 - 智谱AI开放文档",
         "上新活动",
@@ -143,11 +143,10 @@
     "siliconflow-pricing": {
       "platform": "硅基流动",
       "url": "https://siliconflow.cn/pricing",
-      "status": "ok",
+      "status": "changed",
       "http": 200,
-      "hash": "098c5c7087a11b7eaf6a6c43d2da4268a608f875c90d43e2d26a0b19a2d42793",
+      "hash": "abdebb21bda5682a6a76a1d22ba4a7e54f61620e5a4073d9b468dac785901914",
       "summary": [
-        "2026 年 12 月 9 日 20 点前创建的旧版 API Key 将于 2027 年 1 月 1 日 0 点失效，请在此前创建新 Key 并轮换。 详见平台公告",
         "费用发生时段: 0点～2点/8点～24点 ¥ 2.00",
         "费用发生时段: 0点～2点/8点～24点 ¥ 8.00",
         "费用发生时段: 0点～2点/8点～24点 ¥ 0.04",
@@ -158,7 +157,8 @@
         "费用发生时段: 2点～8点 ¥ 4.50",
         "费用发生时段: 2点～8点 ¥ 0.15",
         "费用发生时段: 0点～2点/8点～24点 ¥ 3.00",
-        "费用发生时段: 0点～2点/8点～24点 ¥ 9.00"
+        "费用发生时段: 0点～2点/8点～24点 ¥ 9.00",
+        "费用发生时段: 0点～2点/8点～24点 ¥ 0.30"
       ],
       "error": null,
       "deals": [
@@ -199,7 +199,7 @@
     "baidu-qianfan": {
       "platform": "百度千帆",
       "url": "https://cloud.baidu.com/product/qianfan.html",
-      "status": "changed",
+      "status": "ok",
       "http": 200,
       "hash": "693ed4333e302bd93c70443d288f696654421aa1bcdf44fc274d0f8206972c15",
       "summary": [
@@ -242,7 +242,7 @@
     "jdcloud-jdaip": {
       "platform": "京东云",
       "url": "https://docs.jdcloud.com/cn/jdaip/personal-package",
-      "status": "changed",
+      "status": "ok",
       "http": 200,
       "hash": "7d874c1149e5106b93fc18d2d6dd4b0bac24e8e43aeb5380415313a836c646ae",
       "summary": [],
@@ -283,7 +283,7 @@
       "url": "https://www.kimi.com/zh-cn/help/kimi-api/api-free-trial",
       "status": "changed",
       "http": 200,
-      "hash": "51a8b1482ffb2bdd6bc4a48f831a5814ef78b26509f48fa10a17a1daaff4902f",
+      "hash": "ed21d80adc6066e732d8040ac806836988673a40b0ca417cf5bca5e391922ce0",
       "summary": [
         "Kimi 开放平台免费试用与代金券说明 - Kimi 帮助中心",
         "免费测试权益",
@@ -307,7 +307,7 @@
     "ctyun-tokenhub": {
       "platform": "天翼云",
       "url": "https://www.ctyun.cn/document/11061839/00000000",
-      "status": "changed",
+      "status": "ok",
       "http": 200,
       "hash": "ed80dc55940f75b998dd11e94e6a10990bd3cfb14e13e4db420aaf7153064a4e",
       "summary": [
@@ -378,7 +378,7 @@
     "sensetime-raccoon": {
       "platform": "商汤小浣熊",
       "url": "https://xiaohuanxiong.com/pricing",
-      "status": "first-run",
+      "status": "ok",
       "http": 200,
       "hash": "4ad46bacec7a389d53d27c7786a591fc6c06984052b3cc6db5e10aeb71facb33",
       "summary": [
@@ -441,7 +441,7 @@
       "url": "https://openrouter.ai/docs/api-reference/limits",
       "status": "changed",
       "http": 200,
-      "hash": "35d62455fd5796123c47efbb4982b8ade4a757527be928114280d1afe85580fa",
+      "hash": "272621aadef4dcbd07d51aa873ee2b7606b2e67a570aa85fe576a3e4f4f0c730",
       "summary": [
         "API Credit & Rate Limits - Handle 402 and 429 Errors",
         "How do I use the best free models in OpenRouter? How do I get started using decision models like Jev?",
@@ -463,9 +463,9 @@
     "github-models": {
       "platform": "GitHub Models",
       "url": "https://docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models",
-      "status": "ok",
+      "status": "changed",
       "http": 200,
-      "hash": "9bb1461e135b70ad9b8b742c7e500f152dce5fbecf38b3f2e527867161fc77ba",
+      "hash": "57850bec80c3144aab00952793d8fee3372db50348b9abffeef020199b4602ff",
       "summary": [
         "As of July 30, 2026, GitHub Models has been fully retired. The playground, model catalog, inference API, and bring your own key (BYOK) are no longer available to any customer."
       ],
@@ -548,9 +548,9 @@
     "cerebras-pricing": {
       "platform": "Cerebras",
       "url": "https://www.cerebras.ai/pricing",
-      "status": "ok",
+      "status": "changed",
       "http": 200,
-      "hash": "482a11fc3b9d3386a74bd21a574a2babe2ccc85b2adbfb002811e741b06c8c4a",
+      "hash": "a3a73806d4dcadfa062aa25a68a13b9ac36a875b1ca4cc107e18b115a893cf14",
       "summary": [
         "Cerebras Inference Pricing | API and Enterprise Plans",
         "Pricing",
@@ -607,11 +607,11 @@
   "changed": [
     "minimax-code",
     "zhipu-promo",
-    "baidu-qianfan",
-    "jdcloud-jdaip",
+    "siliconflow-pricing",
     "kimi-free-trial",
-    "ctyun-tokenhub",
-    "openrouter-limits"
+    "openrouter-limits",
+    "github-models",
+    "cerebras-pricing"
   ],
   "failed": [
     "volcengine-ark"
@@ -625,12 +625,10 @@
     "google-gemini-api"
   ],
   "review_queue": [
-    "baidu-ernie-free",
-    "baidu-qianfan-new",
-    "ctyun-tokenhub",
-    "jdcloud-joybuilder",
     "kimi-new",
     "minimax-code-checkin",
+    "siliconflow-free-models",
+    "siliconflow-new",
     "zhipu-coding-trial-card",
     "zhipu-new-user"
   ]
