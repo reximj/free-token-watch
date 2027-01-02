@@ -1,12 +1,12 @@
 {
-  "checked_at": "2027-01-01 07:50:27",
+  "checked_at": "2027-01-02 07:27:16",
   "sources": {
     "minimax-code": {
       "platform": "MiniMax",
       "url": "https://agent.minimaxi.com/docs/code/account/usage",
       "status": "changed",
       "http": 200,
-      "hash": "07a862088b9a1ee79940ce871c90c8777de2e497ccf384f87041379a563eff60",
+      "hash": "ae585a57bb33b08cb6915e46579133bf792a6ba3d3f947ae1bb3d4915dddf416",
       "summary": [
         "M Plan 与积分 - MiniMax Code 文档",
         "M Plan 与积分",
@@ -24,9 +24,9 @@
     "minimax-hailuo": {
       "platform": "MiniMax 海螺",
       "url": "https://hailuoai.com/",
-      "status": "ok",
+      "status": "changed",
       "http": 200,
-      "hash": "dd043fa32cb3152974ef7fd2184c08f2db6eeadde5c69dbb4487f6d654b72ec0",
+      "hash": "6541313a6968e7b6cd5ffe5fe1c8d3a26cd7c6977bf92a3d05a85c0089881ce0",
       "summary": [],
       "error": null,
       "deals": [
@@ -65,7 +65,7 @@
       "url": "https://docs.bigmodel.cn/cn/update/promotion",
       "status": "changed",
       "http": 200,
-      "hash": "4e6b90e1514d4de21b3ccc30bbe65b052b07caed4b36fb05a7753ba01db08004",
+      "hash": "be5c9d44a489d36b018d5afb0d6027b4de9b381b324153b80c03e228fed141f0",
       "summary": [
         "上新活动 - 智谱AI开放文档",
         "上新活动",
@@ -130,20 +130,34 @@
     "volcengine-ark": {
       "platform": "火山方舟",
       "url": "https://www.volcengine.com/docs/82379/1159200",
-      "status": "failed",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "hash": "9bd0cfe685b98c2ce6a4a66d2f2a5b73f203cb2155cd7819f1819a16f93027c4",
-      "summary": [],
-      "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
+      "summary": [
+        "开通管理 - 火山方舟 - 火山引擎",
+        "协作奖励计划",
+        "Seedance 模型开通、使用与退订说明",
+        "安心体验模式细则说明",
+        "开通管理",
+        "MCP 云产品一键授权开通相关协议",
+        "火山方舟 平台功能 开通管理",
+        "在 开通管理页 ，您可以清晰了解当前商品的开通状态、免费额度消耗情况、模型用量上限使用情况、推理输入/输出定价、LoRA 精调定价、全量精调定价、模型级别限流。可以在当前页面配置开通/关闭服务、查看模型的接入文档。 ​",
+        "开通模型服务 ​",
+        "点击目标模型的 开通服务 按钮，在弹窗中勾选 全选 及 自动开通新增模型 。开启后，系统将自动为后续新增且支持自动开通的模型开通服务。 ​",
+        "Doubao-Seed-Evolving、Seedance 系列模型不在自动开通范围内，如需使用，请在开通管理页手动开通模型服务。 ​",
+        "开通状态说明 ​"
+      ],
+      "error": null,
       "deals": [
         "volcengine-daily",
         "volcengine-new-model"
-      ]
+      ],
+      "thin": false
     },
     "siliconflow-pricing": {
       "platform": "硅基流动",
       "url": "https://siliconflow.cn/pricing",
-      "status": "changed",
+      "status": "ok",
       "http": 200,
       "hash": "abdebb21bda5682a6a76a1d22ba4a7e54f61620e5a4073d9b468dac785901914",
       "summary": [
@@ -281,7 +295,7 @@
     "kimi-free-trial": {
       "platform": "Kimi",
       "url": "https://www.kimi.com/zh-cn/help/kimi-api/api-free-trial",
-      "status": "changed",
+      "status": "ok",
       "http": 200,
       "hash": "ed21d80adc6066e732d8040ac806836988673a40b0ca417cf5bca5e391922ce0",
       "summary": [
@@ -441,7 +455,7 @@
       "url": "https://openrouter.ai/docs/api-reference/limits",
       "status": "changed",
       "http": 200,
-      "hash": "272621aadef4dcbd07d51aa873ee2b7606b2e67a570aa85fe576a3e4f4f0c730",
+      "hash": "f9efa0093ebe017aa4cbd425955e3c8758a26e3505e2a2028d53079789184a23",
       "summary": [
         "API Credit & Rate Limits - Handle 402 and 429 Errors",
         "How do I use the best free models in OpenRouter? How do I get started using decision models like Jev?",
@@ -463,7 +477,7 @@
     "github-models": {
       "platform": "GitHub Models",
       "url": "https://docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models",
-      "status": "changed",
+      "status": "ok",
       "http": 200,
       "hash": "57850bec80c3144aab00952793d8fee3372db50348b9abffeef020199b4602ff",
       "summary": [
@@ -548,7 +562,7 @@
     "cerebras-pricing": {
       "platform": "Cerebras",
       "url": "https://www.cerebras.ai/pricing",
-      "status": "changed",
+      "status": "ok",
       "http": 200,
       "hash": "a3a73806d4dcadfa062aa25a68a13b9ac36a875b1ca4cc107e18b115a893cf14",
       "summary": [
@@ -606,16 +620,11 @@
   },
   "changed": [
     "minimax-code",
+    "minimax-hailuo",
     "zhipu-promo",
-    "siliconflow-pricing",
-    "kimi-free-trial",
-    "openrouter-limits",
-    "github-models",
-    "cerebras-pricing"
+    "openrouter-limits"
   ],
-  "failed": [
-    "volcengine-ark"
-  ],
+  "failed": [],
   "thin": [
     "zhipu-free-model",
     "modelscope-free",
@@ -625,10 +634,8 @@
     "google-gemini-api"
   ],
   "review_queue": [
-    "kimi-new",
     "minimax-code-checkin",
-    "siliconflow-free-models",
-    "siliconflow-new",
+    "minimax-hailuo-new",
     "zhipu-coding-trial-card",
     "zhipu-new-user"
   ]
